@@ -1,0 +1,126 @@
+<aside class="delivery-strip" {% if settings.lab_late_layout %}data-late-delivery hidden{% endif %} aria-label="{{ 'ui.delivery_title' | t }}">
+  <div class="shell delivery-strip__lead">{{ 'ui.delivery_title' | t }}</div>
+  <div class="shell delivery-strip__details" data-delivery-details {% if settings.lab_late_layout %}hidden{% endif %}>
+    <div>
+      <strong>{{ 'ui.delivery_heading' | t }}</strong>
+      <p>{{ 'ui.delivery_copy' | t }}</p>
+    </div>
+    <a class="button button--outline" href="#support">{{ 'ui.delivery_action' | t }} ↗</a>
+  </div>
+</aside>
+<section class="hero" data-slider data-autoplay="16000" aria-label="{{ section.settings.label | escape }}">
+  {% for block in section.blocks %}
+    <article class="hero-slide{% if forloop.first %} is-active{% endif %}" data-slide {% unless forloop.first %}aria-hidden="true" inert{% endunless %} {{ block.shopify_attributes }}>
+      {% if forloop.first and settings.lab_late_hero == false %}
+        {% render 'hero-lead-picture', slide: block %}
+      {% else %}
+        {% capture slide_media %}
+          {% render 'lab-image', image: block.settings.image, asset: block.settings.asset, alt: block.settings.alt, class_name: 'hero-slide__photo hero-slide__photo--wide' %}
+          {% render 'lab-image', image: block.settings.mobile_image, asset: block.settings.mobile_asset, alt: '', class_name: 'hero-slide__photo hero-slide__photo--mobile' %}
+        {% endcapture %}
+        {% if forloop.first %}
+          <template data-campaign-media>{{ slide_media }}</template>
+          <noscript>{{ slide_media }}</noscript>
+        {% else %}
+          {{ slide_media }}
+        {% endif %}
+      {% endif %}
+      <div class="hero-copy shell">
+        <p class="eyebrow">{{ block.settings.kicker | escape }}</p>
+        {% if forloop.first %}<h1>{{ block.settings.title | escape }}</h1>{% else %}<h2>{{ block.settings.title | escape }}</h2>{% endif %}
+        <p>{{ block.settings.description | escape }}</p>
+        <a class="button button--cream" href="{{ block.settings.link | escape }}">{{ block.settings.cta | escape }} <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+  {% endfor %}
+  <div class="hero-controls shell">
+    <button class="icon-button" type="button" data-slide-prev aria-label="{{ 'ui.previous' | t }}">←</button>
+    <span data-slide-counter>01 / {{ section.blocks.size | prepend: '0' | slice: -2, 2 }}</span>
+    <button class="icon-button" type="button" data-slide-next aria-label="{{ 'ui.next' | t }}">→</button>
+    <button class="icon-button" type="button" data-slide-pause data-play-label="{{ 'ui.play' | t }}" data-pause-label="{{ 'ui.pause' | t }}" aria-label="{{ 'ui.pause' | t }}">Ⅱ</button>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Campaign slideshow",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Accessible label",
+      "default": "Seasonal collections"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        {
+          "type": "text",
+          "id": "kicker",
+          "label": "Eyebrow",
+          "default": "The Rest Event"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading",
+          "default": "Better nights begin here."
+        },
+        {
+          "type": "text",
+          "id": "description",
+          "label": "Description",
+          "default": "Thoughtfully made mattresses and bedding for slower evenings and softer mornings."
+        },
+        {
+          "type": "text",
+          "id": "cta",
+          "label": "Button text",
+          "default": "Explore the collection"
+        },
+        {
+          "type": "text",
+          "id": "link",
+          "label": "Button link",
+          "default": "#catalog"
+        },
+        {
+          "type": "text",
+          "id": "asset",
+          "label": "Bundled desktop image",
+          "default": "hero-wide.jpg"
+        },
+        {
+          "type": "text",
+          "id": "mobile_asset",
+          "label": "Bundled mobile image",
+          "default": "hero-mobile.jpg"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image override"
+        },
+        {
+          "type": "image_picker",
+          "id": "mobile_image",
+          "label": "Mobile image override"
+        },
+        {
+          "type": "text",
+          "id": "alt",
+          "label": "Image description",
+          "default": "A linen-dressed bed in warm morning light"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Campaign slideshow"
+    }
+  ]
+}
+{% endschema %}

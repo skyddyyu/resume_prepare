@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="canonical" href="{{ canonical_url }}">
+  <title>{{ page_title | escape }}{% unless page_title contains shop.name %} · {{ shop.name | escape }}{% endunless %}</title>
+  {{ content_for_header }}
+  {{ 'theme.css' | asset_url | stylesheet_tag }}
+  {% if request.page_type == 'index' %}
+    {{ 'baseline.css' | asset_url | stylesheet_tag }}
+    {% render 'lab-scripts' %}
+  {% endif %}
+</head>
+<body>
+  <a class="skip-link" href="#main">{{ 'ui.skip' | t }}</a>
+  {% section 'lab-header' %}
+  <main id="main">{{ content_for_layout }}</main>
+  {% section 'lab-footer' %}
+  {% render 'cart-drawer' %}
+  <script src="{{ 'storefront.js' | asset_url }}" defer></script>
+  {% if request.page_type == 'index' %}
+    <script src="{{ 'home-startup.js' | asset_url }}" data-campaign-module="{{ 'campaign-media.js' | asset_url }}" data-heavy-work="{{ settings.lab_startup_work }}" defer></script>
+    <script src="{{ 'home.js' | asset_url }}" defer></script>
+  {% endif %}
+</body>
+</html>

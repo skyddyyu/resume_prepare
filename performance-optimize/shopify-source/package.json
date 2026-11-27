@@ -1,0 +1,16 @@
+{
+  "name": "stillroom-performance-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node lab/server.mjs",
+    "vendors": "node lab/server.mjs --vendor-only"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "liquidjs": "10.30.1"
+  }
+}

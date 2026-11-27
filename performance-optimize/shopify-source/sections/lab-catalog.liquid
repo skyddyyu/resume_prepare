@@ -1,0 +1,98 @@
+<section class="slice shell" id="catalog">
+  {% render 'section-heading', eyebrow: section.settings.kicker, title: section.settings.title, description: section.settings.description %}
+  <div class="catalog-grid">
+    {% for block in section.blocks %}
+      {% render 'catalog-card', block: block %}
+    {% endfor %}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Featured mattresses",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Find your kind of cool."
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Eyebrow",
+      "default": "The temperature collection"
+    },
+    {
+      "type": "text",
+      "id": "description",
+      "label": "Description",
+      "default": "Four feels, one better night. Explore the right level of comfort for you."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "offer",
+      "name": "Product offer",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Published product"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Demo product title",
+          "default": "Stillroom Breeze"
+        },
+        {
+          "type": "text",
+          "id": "description",
+          "label": "Description",
+          "default": "A breathable, softly cushioned feel."
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Product label",
+          "default": "Cooling foam"
+        },
+        {
+          "type": "text",
+          "id": "badge",
+          "label": "Badge",
+          "default": "Rest Event"
+        },
+        {
+          "type": "text",
+          "id": "price",
+          "label": "Demo price",
+          "default": "$399"
+        },
+        {
+          "type": "text",
+          "id": "compare",
+          "label": "Demo comparison price",
+          "default": "$499"
+        },
+        {
+          "type": "text",
+          "id": "asset",
+          "label": "Bundled product image",
+          "default": "mattress-foam.jpg"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image override"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured mattresses"
+    }
+  ]
+}
+{% endschema %}

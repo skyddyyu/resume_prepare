@@ -1,0 +1,61 @@
+<section class="slice shell faq-slice" id="faq">
+  {% render 'section-heading', eyebrow: section.settings.kicker, title: section.settings.title, description: section.settings.description %}
+  <div class="faq-list">
+    {% for block in section.blocks %}
+      <details {{ block.shopify_attributes }}>
+        <summary>{{ block.settings.title | escape }}</summary>
+        <p>{{ block.settings.answer | escape }}</p>
+      </details>
+    {% endfor %}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Storefront FAQ",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "A few things to know."
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Eyebrow",
+      "default": "Frequently asked questions"
+    },
+    {
+      "type": "text",
+      "id": "description",
+      "label": "Description",
+      "default": "From finding the right bed to unboxing it at home."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "Question",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Question",
+          "default": "How does the trial work?"
+        },
+        {
+          "type": "textarea",
+          "id": "answer",
+          "label": "Answer",
+          "default": "The sample policy gives you 100 nights to try your mattress."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Storefront FAQ"
+    }
+  ]
+}
+{% endschema %}

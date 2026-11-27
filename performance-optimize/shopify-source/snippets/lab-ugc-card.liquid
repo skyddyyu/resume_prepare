@@ -1,0 +1,88 @@
+{% doc %}
+Provides a vendor story record or renders a native story card.
+@param {block} story - Story block with its media and product relationship
+@param {string} section_id - Active section id
+@param {string} mode - Plugin or native rendering path
+{% enddoc %}
+{% liquid
+  assign product = story.settings.product
+  assign demo_key = story.settings.demo_product
+  case demo_key
+    when 'hybrid'
+      assign product_name = 'Stillroom Air Hybrid'
+      assign price = '$499'
+      assign offer_id = 'item2'
+    when 'drift'
+      assign product_name = 'Stillroom Drift Pro'
+      assign price = '$529'
+      assign offer_id = 'item3'
+    else
+      assign product_name = 'Stillroom Breeze'
+      assign price = '$399'
+      assign offer_id = 'item4'
+  endcase
+  assign product_link = '#catalog'
+  assign product_api = ''
+  if product != blank
+    assign product_name = product.title
+    assign price = product.price | money
+    assign product_link = product.url
+    assign product_api = routes.root_url | append: '/products/' | replace: '//', '/' | append: product.handle | append: '.js'
+  endif
+  assign full = story.settings.photo | append: '.jpg' | asset_url
+  assign thumb = story.settings.photo | prepend: 'ugc-' | append: '-480.jpg' | asset_url
+  assign separator = '?'
+  if full contains '?'
+    assign separator = '&'
+  endif
+  assign baseline_thumb = full | append: separator | append: 'ugc_story=' | append: story.id
+  assign video = ''
+  if story.settings.clip != 'none'
+    assign video = story.settings.clip | asset_url
+  endif
+  assign dialog_id = 'ugc-story-' | append: section_id | append: '-' | append: story.id
+%}
+{% if mode == 'plugin' %}
+  <div data-ugc-record data-story-key="{{ story.id }}" data-dialog-id="{{ dialog_id }}"
+    data-title="{{ story.settings.title | escape }}" data-author="{{ story.settings.author | escape }}"
+    data-description="{{ story.settings.description | escape }}" data-photo="{{ full | escape }}"
+    data-full="{{ baseline_thumb | escape }}" data-thumb="{{ thumb | escape }}" data-video="{{ video | escape }}"
+    data-product-key="{{ demo_key }}" data-product-api="{{ product_api | escape }}" data-product-link="{{ product_link | escape }}"
+    data-product-name="{{ product_name | escape }}" data-price="{{ price | escape }}" data-offer-id="{{ offer_id }}"></div>
+{% else %}
+<article class="ugc-card" data-ugc-card data-story-key="{{ story.id }}" data-product-key="{{ demo_key }}" data-product-api="{{ product_api | escape }}" {{ story.shopify_attributes }}>
+  <button class="ugc-cover" type="button" data-dialog-open="{{ dialog_id }}" data-ugc-open aria-label="{{ 'ui.ugc_open' | t }} — {{ story.settings.title | escape }}">
+    <img alt="" width="480" height="440" data-ugc-thumb="{{ thumb | escape }}"
+      {% unless settings.lab_ugc_lazy_thumbnails %}src="{{ baseline_thumb | escape }}"{% endunless %}>
+    {% if video != blank %}<span class="ugc-play" aria-hidden="true">▶</span>{% endif %}
+  </button>
+  <div class="ugc-card__copy">
+    <h3>{{ story.settings.title | escape }}</h3>
+    <p class="ugc-author">{{ story.settings.author | escape }} · {{ 'ui.ugc_story_demo' | t }}</p>
+    <p><span data-ugc-product-name>{{ product_name | escape }}</span> <strong data-ugc-price>{{ price | escape }}</strong></p>
+    {% if product != blank %}
+      <a class="button button--outline" href="{{ product_link | escape }}">{{ 'ui.ugc_shop' | t }}</a>
+    {% else %}
+      <button class="button button--outline" type="button" data-demo-add="{{ offer_id }}" data-title="{{ product_name | escape }}" data-price="{{ price | escape }}">{{ 'ui.ugc_demo_add' | t }}</button>
+    {% endif %}
+  </div>
+</article>
+<dialog id="{{ dialog_id }}" class="dialog ugc-dialog" data-ugc-dialog aria-labelledby="{{ dialog_id }}-title">
+  <div class="dialog-heading">
+    <h2 id="{{ dialog_id }}-title">{{ story.settings.title | escape }}</h2>
+    <form method="dialog"><button class="icon-button" aria-label="{{ 'ui.close' | t }}">×</button></form>
+  </div>
+  {% if video != blank %}
+    <div class="ugc-player" data-ugc-video="{{ video | escape }}" data-poster="{{ thumb | escape }}" data-player-title="{{ story.settings.title | escape }}"></div>
+    <p role="status" data-ugc-media-error hidden>{{ 'ui.ugc_media_failed' | t }}</p>
+  {% else %}
+    <img width="480" height="440" alt="{{ story.settings.title | escape }}" data-ugc-photo="{{ full | escape }}">
+  {% endif %}
+  <p>{{ story.settings.description | escape }}</p>
+  {% if product != blank %}
+    <a class="button" href="{{ product_link | escape }}">{{ 'ui.ugc_shop' | t }}</a>
+  {% else %}
+    <button class="button" type="button" data-ugc-buy data-demo-add="{{ offer_id }}" data-title="{{ product_name | escape }}" data-price="{{ price | escape }}">{{ 'ui.ugc_demo_add' | t }}</button>
+  {% endif %}
+</dialog>
+{% endif %}

@@ -1,0 +1,5 @@
+{
+  "breeze": { "title": "Stillroom Breeze", "price": "$399" },
+  "hybrid": { "title": "Stillroom Air Hybrid", "price": "$499" },
+  "drift": { "title": "Stillroom Drift Pro", "price": "$529" }
+}

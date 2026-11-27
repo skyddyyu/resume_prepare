@@ -1,0 +1,93 @@
+<footer class="site-footer">
+  <div class="shell">
+    <div class="newsletter">
+      <div><h2>{{ section.settings.title | escape }}</h2><p>{{ section.settings.description | escape }}</p></div>
+      {% form 'customer', id: 'StillroomNewsletter' %}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        <label for="NewsletterEmail">{{ 'ui.email' | t }}</label>
+        <div>
+          <input id="NewsletterEmail" type="email" autocomplete="email" name="contact[email]" required>
+          <button class="button button--cream" type="submit">{{ 'ui.subscribe' | t }}</button>
+        </div>
+        {% if form.posted_successfully? %}<p role="status">{{ 'ui.subscribed' | t }}</p>{% endif %}
+        {{ form.errors | default_errors }}
+      {% endform %}
+    </div>
+    <div class="footer-menu">
+      {% for block in section.blocks %}
+        <div {{ block.shopify_attributes }}>
+          <h3>{{ block.settings.title | escape }}</h3>
+          {% assign links = block.settings.links | split: '|' %}
+          {% for link in links %}
+            {% assign pair = link | split: '~' %}
+            {% assign target = pair[1] | strip %}
+            <a href="{{ routes.root_url }}{{ target | escape }}">{{ pair[0] | strip | escape }}</a>
+          {% endfor %}
+        </div>
+      {% endfor %}
+    </div>
+    <div class="footer-bottom">
+      <a class="wordmark" href="{{ routes.root_url }}">stillroom<span>.</span></a>
+      <small>{{ section.settings.credit | escape }}</small>
+      <ul class="payments" aria-label="{{ section.settings.payment_label | escape }}">
+        {% for type in shop.enabled_payment_types %}
+          <li>{{ type | payment_type_svg_tag }}</li>
+        {% else %}
+          <li>VISA</li><li>MC</li><li>AMEX</li><li>PayPal</li>
+        {% endfor %}
+      </ul>
+      {% if request.page_type == 'index' %}<button class="text-button" type="button" data-open-consent>{{ 'ui.consent' | t }}</button>{% endif %}
+    </div>
+  </div>
+</footer>
+{% schema %}
+{
+  "name": "Stillroom footer",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Newsletter title",
+      "default": "A little more rest in your inbox."
+    },
+    {
+      "type": "text",
+      "id": "description",
+      "label": "Newsletter description",
+      "default": "Bedroom ideas, product news, and seasonal offers."
+    },
+    {
+      "type": "text",
+      "id": "credit",
+      "label": "Footer credit",
+      "default": "© Stillroom · Demo storefront"
+    },
+    {
+      "type": "text",
+      "id": "payment_label",
+      "label": "Accessible payment label",
+      "default": "Payment methods"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "column",
+      "name": "Link column",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Column heading",
+          "default": "Shop"
+        },
+        {
+          "type": "textarea",
+          "id": "links",
+          "label": "Items as Label~#anchor separated by |",
+          "default": "Mattresses~#catalog|Bed frames~#categories"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

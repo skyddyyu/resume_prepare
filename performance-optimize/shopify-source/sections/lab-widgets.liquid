@@ -1,0 +1,32 @@
+<aside class="consent-popover" data-consent-banner hidden aria-label="{{ 'ui.consent' | t }}">
+  <strong>{{ 'ui.consent' | t }}</strong>
+  <p>{{ 'ui.preferences' | t }}</p>
+  <div>
+    <button class="button" type="button" data-consent="allow">{{ 'ui.allow' | t }}</button>
+    <button class="button button--outline" type="button" data-consent="decline">{{ 'ui.decline' | t }}</button>
+  </div>
+</aside>
+<button class="chat-launcher button" type="button" data-dialog-open="support-chat">{{ 'ui.open_chat' | t }}</button>
+<dialog class="dialog" id="support-chat">
+  <div class="dialog-heading">
+    <h2>{{ 'ui.chat_label' | t }}</h2>
+    <form method="dialog"><button class="icon-button" aria-label="{{ 'ui.close' | t }}">×</button></form>
+  </div>
+  <p>{{ 'ui.chat_prompt' | t }}</p>
+  <div class="filters">
+    <button type="button" class="pill" data-chat-topic="shipping" data-reply="{{ 'ui.chat_shipping_reply' | t | escape }}">{{ 'ui.chat_shipping' | t }}</button>
+    <button type="button" class="pill" data-chat-topic="trial" data-reply="{{ 'ui.chat_trial_reply' | t | escape }}">{{ 'ui.chat_trial' | t }}</button>
+  </div>
+  <p data-chat-reply role="status"></p>
+</dialog>
+{% schema %}
+{
+  "name": "Privacy and chat widgets",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Privacy and chat widgets"
+    }
+  ]
+}
+{% endschema %}

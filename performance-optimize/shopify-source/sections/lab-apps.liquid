@@ -1,0 +1,19 @@
+{% for block in section.blocks %}
+  {% render block %}
+{% endfor %}
+{% schema %}
+{
+  "name": "Shopify app blocks",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "@app"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Shopify app blocks"
+    }
+  ]
+}
+{% endschema %}

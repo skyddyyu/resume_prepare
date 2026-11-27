@@ -1,0 +1,104 @@
+<section class="slice service-slice{% if section.settings.tint %} service-slice--tint{% endif %}" id="{{ section.settings.anchor | handleize }}">
+  <div class="shell">
+    {% render 'section-heading', eyebrow: section.settings.kicker, title: section.settings.title, description: section.settings.description %}
+    <div class="service-grid">
+      {% for block in section.blocks %}
+        <article class="service-card" data-reflow-card {{ block.shopify_attributes }}>
+          <span class="service-icon" aria-hidden="true">{{ block.settings.icon | escape }}</span>
+          <h3>{{ block.settings.title | escape }}</h3>
+          <p>{{ block.settings.description | escape }}</p>
+          {% if block.settings.chat %}
+            <button class="text-button" type="button" data-dialog-open="support-chat">{{ block.settings.cta | escape }} ↗</button>
+          {% elsif block.settings.link != blank %}
+            <a href="{{ block.settings.link | escape }}">{{ block.settings.cta | escape }} ↗</a>
+          {% endif %}
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Payment or support cards",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "More ways to pay."
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Eyebrow",
+      "default": "Flexible payments"
+    },
+    {
+      "type": "text",
+      "id": "description",
+      "label": "Description",
+      "default": "Explore sample payment options for your bed and bedding."
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Page anchor",
+      "default": "payments"
+    },
+    {
+      "type": "checkbox",
+      "id": "tint",
+      "label": "Tinted background",
+      "default": false
+    }
+  ],
+  "blocks": [
+    {
+      "type": "service",
+      "name": "Service card",
+      "settings": [
+        {
+          "type": "text",
+          "id": "icon",
+          "label": "Symbol",
+          "default": "◈"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading",
+          "default": "Pay monthly"
+        },
+        {
+          "type": "text",
+          "id": "description",
+          "label": "Description",
+          "default": "See a sample monthly estimate on the product card."
+        },
+        {
+          "type": "text",
+          "id": "cta",
+          "label": "Link text",
+          "default": "See details"
+        },
+        {
+          "type": "text",
+          "id": "link",
+          "label": "Destination"
+        },
+        {
+          "type": "checkbox",
+          "id": "chat",
+          "label": "Open support chat",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Payment or support cards"
+    }
+  ]
+}
+{% endschema %}

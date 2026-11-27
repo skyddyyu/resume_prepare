@@ -1,0 +1,17 @@
+<section class="slice shell secondary-page">
+  <h1 class="page-heading">{{ 'ui.cart' | t }}</h1>
+  {% if cart.item_count > 0 %}
+    <form action="{{ routes.cart_url }}" method="post">
+      <ul class="cart-items">
+        {% for line in cart.items %}
+          <li><a href="{{ line.url }}">{{ line.title | escape }}</a><span>{{ line.final_line_price | money }} · ×{{ line.quantity }}</span></li>
+        {% endfor %}
+      </ul>
+      <p>{{ cart.total_price | money }}</p>
+      <button class="button" type="submit" name="checkout">{{ 'ui.checkout' | t }}</button>
+    </form>
+  {% else %}
+    <p>{{ 'ui.empty' | t }}</p>
+    <a class="button" href="{{ routes.root_url }}#catalog">{{ 'ui.browse' | t }}</a>
+  {% endif %}
+</section>

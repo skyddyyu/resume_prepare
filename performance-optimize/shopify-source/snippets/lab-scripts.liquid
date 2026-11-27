@@ -1,0 +1,49 @@
+{% doc %}
+Loads the baseline storefront integrations and passes their Shopify asset URLs to the simulator.
+{% enddoc %}
+{% liquid
+  assign vendor_origin = settings.lab_vendor_origin | strip
+  assign origin_last_character = vendor_origin | slice: -1
+  if origin_last_character == '/'
+    assign origin_size = vendor_origin | size | minus: 1
+    assign vendor_origin = vendor_origin | slice: 0, origin_size
+  endif
+  assign vendor_prefix = vendor_origin | append: '/vendors/'
+  assign runtime = 'vendor-runtime.js' | asset_url
+  assign consent = 'vendor-consent.js' | asset_url
+  assign commerce = 'vendor-commerce.js' | asset_url
+  assign data_url = 'vendor-data.js' | asset_url
+  assign engagement = 'vendor-engagement.js' | asset_url
+  assign player = ''
+  if vendor_origin != blank
+    assign runtime = vendor_prefix | append: 'vendor-runtime.js'
+    assign consent = vendor_prefix | append: 'vendor-consent.js'
+    assign commerce = vendor_prefix | append: 'vendor-commerce.js'
+    assign data_url = vendor_prefix | append: 'vendor-data.js'
+    assign engagement = vendor_prefix | append: 'vendor-engagement.js'
+    assign player = vendor_prefix | append: 'vendor-player'
+  endif
+%}
+<link rel="preload" as="image" href="{{ 'room-oak.jpg' | asset_url }}">
+{% if settings.lab_late_hero %}
+  <link rel="preload" as="image" href="{{ 'mattress-foam.jpg' | asset_url }}">
+{% endif %}
+{% comment %}theme-check-disable ParserBlockingScript{% endcomment %}
+<script
+  id="lab-runtime"
+  src="{{ runtime | escape }}"
+  data-origin="{{ vendor_origin | escape }}"
+  data-catalog-url="{{ data_url | escape }}"
+  data-extras="{{ settings.lab_optional_apps }}"
+  data-heavy-work="{{ settings.lab_startup_work }}"
+  data-late-layout="{{ settings.lab_late_layout }}"
+  data-eager-media="{{ settings.lab_eager_media }}"
+  data-engagement-url="{{ engagement | escape }}"
+  data-player-url="{{ player | escape }}"
+  data-video-url="{{ 'room-loop.mp4' | asset_url }}"
+  data-video-poster="{{ 'linen-detail.jpg' | asset_url }}"
+  data-player-title="{{ 'ui.video_title' | t | escape }}"
+></script>
+<script src="{{ consent | escape }}"></script>
+<script src="{{ commerce | escape }}"></script>
+{% comment %}theme-check-enable ParserBlockingScript{% endcomment %}

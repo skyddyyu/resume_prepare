@@ -1,0 +1,123 @@
+<section class="slice shell split-feature" id="quiz" data-quiz-section data-feature-url="{{ 'quiz-feature.js' | asset_url }}" data-eager="{{ settings.lab_eager_modules }}">
+  <div class="split-feature__image">{% render 'lab-image', image: section.settings.image, asset: 'room-oak.jpg', alt: section.settings.alt %}</div>
+  <div class="split-feature__copy">
+    {% render 'section-heading', eyebrow: section.settings.kicker, title: section.settings.title, description: section.settings.description %}
+    <button class="button" type="button" data-dialog-open="sleep-quiz" data-load-quiz>{{ section.settings.cta | escape }}</button>
+  </div>
+  <dialog class="dialog" id="sleep-quiz">
+    <div class="dialog-heading">
+      <h2>{{ section.settings.title | escape }}</h2>
+      <form method="dialog"><button class="icon-button" aria-label="{{ 'ui.close' | t }}">×</button></form>
+    </div>
+    <p data-quiz-status data-error="{{ 'ui.quiz_load_failed' | t | escape }}" role="status">{{ 'ui.quiz_loading' | t }}</p>
+    <form data-quiz hidden>
+      <fieldset>
+        <legend>{{ 'ui.select_comfort' | t }}</legend>
+        {% for block in section.blocks %}
+          <label class="quiz-choice" {{ block.shopify_attributes }}><input type="radio" name="position" value="{{ block.settings.result | escape }}" required> {{ block.settings.title | escape }}</label>
+        {% endfor %}
+      </fieldset>
+      <button class="button" type="submit">{{ 'ui.quiz_result' | t }}</button>
+    </form>
+    <div data-quiz-result hidden>
+      <p data-quiz-copy aria-live="polite"></p>
+      <a class="button" href="#catalog" data-dialog-link>{{ 'ui.quiz_matches' | t }}</a>
+    </div>
+  </dialog>
+</section>
+{% javascript %}
+  const pending = new WeakMap();
+
+  function loadQuiz(section) {
+    if (!section || pending.has(section)) return;
+    const task = import(new URL(section.dataset.featureUrl, document.baseURI))
+      .then(module => {
+        module.bindQuiz(section);
+        window.PerfLab?.mark("feature:quiz-loaded");
+      })
+      .catch(() => {
+        const status = section.querySelector("[data-quiz-status]");
+        status.textContent = status.dataset.error;
+        pending.delete(section);
+      });
+    pending.set(section, task);
+  }
+
+  function loadEagerQuizzes(root) {
+    root.querySelectorAll('[data-quiz-section][data-eager="true"]').forEach(loadQuiz);
+  }
+
+  loadEagerQuizzes(document);
+  document.addEventListener("shopify:section:load", event => loadEagerQuizzes(event.target));
+  document.addEventListener("click", event => {
+    const trigger = event.target.closest("[data-load-quiz]");
+    if (trigger) loadQuiz(trigger.closest("[data-quiz-section]"));
+  });
+{% endjavascript %}
+{% schema %}
+{
+  "name": "Mattress finder quiz",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Find your sleep match."
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Eyebrow",
+      "default": "Mattress finder"
+    },
+    {
+      "type": "text",
+      "id": "description",
+      "label": "Description",
+      "default": "One question to help you narrow down the right comfort for your sleep style."
+    },
+    {
+      "type": "text",
+      "id": "cta",
+      "label": "Button text",
+      "default": "Take the sleep quiz"
+    },
+    {
+      "type": "text",
+      "id": "alt",
+      "label": "Image description",
+      "default": "Linen and oak bed in afternoon light"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image override"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "answer",
+      "name": "Quiz answer",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Sleep position",
+          "default": "Side sleeper"
+        },
+        {
+          "type": "text",
+          "id": "result",
+          "label": "Result text",
+          "default": "Try Stillroom Breeze for gentle cushioning."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Mattress finder quiz"
+    }
+  ]
+}
+{% endschema %}

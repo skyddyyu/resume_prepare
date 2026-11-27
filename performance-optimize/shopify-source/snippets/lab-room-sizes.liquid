@@ -1,0 +1,22 @@
+{% doc %}
+Renders the optional dimension guide eagerly inside a closed room dialog.
+{% enddoc %}
+{% assign sizes = 'Twin:38:75|Twin XL:38:80|Full:54:75|Full XL:54:80|Queen:60:80|Olympic Queen:66:80|King:76:80|California King:72:84|Split King (per side):38:80|Split California King (per side):36:84|Short Queen:60:75|RV King:72:80' | split: '|' %}
+<details class="room-size-guide">
+  <summary>{{ 'ui.size_guide' | t }}</summary>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">{{ 'ui.size_in' | t }}</th>
+        <th scope="col">{{ 'ui.frame_width' | t }}</th>
+        <th scope="col">{{ 'ui.frame_length' | t }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for size in sizes %}
+        {% assign values = size | split: ':' %}
+        <tr><th scope="row">{{ values[0] }}</th><td>{{ values[1] }}</td><td>{{ values[2] }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</details>

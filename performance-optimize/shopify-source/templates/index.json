@@ -1,0 +1,907 @@
+{
+  "sections": {
+    "hero": {
+      "type": "lab-hero",
+      "settings": {},
+      "blocks": {
+        "item1": {
+          "type": "slide",
+          "settings": {
+            "kicker": "The Rest Event",
+            "title": "Better nights begin here.",
+            "description": "Breathable mattresses, natural textures, and all the little things that make evenings feel like yours.",
+            "cta": "Explore the collection",
+            "link": "#catalog",
+            "asset": "hero-wide.jpg",
+            "mobile_asset": "hero-mobile.jpg",
+            "alt": "An oatmeal linen bed in a walnut bedroom at dawn"
+          }
+        },
+        "item2": {
+          "type": "slide",
+          "settings": {
+            "kicker": "Temperature collection",
+            "title": "A softer kind of cool.",
+            "description": "Meet the layers that keep comfort close and let heat move on.",
+            "cta": "Explore the technology",
+            "link": "#technology",
+            "asset": "room-oak.jpg",
+            "mobile_asset": "room-oak-mobile.jpg",
+            "alt": "A low oak bed in warm afternoon light"
+          }
+        },
+        "item3": {
+          "type": "slide",
+          "settings": {
+            "kicker": "Make it yours",
+            "title": "Set the room for rest.",
+            "description": "From your first layer to the finishing touches, build a room you want to come home to.",
+            "cta": "Shop the room",
+            "link": "#rooms",
+            "asset": "room-olive.jpg",
+            "mobile_asset": "room-olive-mobile.jpg",
+            "alt": "An upholstered bed against an olive wall"
+          }
+        }
+      },
+      "block_order": [
+        "item1",
+        "item2",
+        "item3"
+      ]
+    },
+    "assurance": {
+      "type": "lab-assurance",
+      "settings": {},
+      "blocks": {
+        "item1": {
+          "type": "benefit",
+          "settings": {
+            "icon": "☾",
+            "title": "100-night trial",
+            "link": "#faq"
+          }
+        },
+        "item2": {
+          "type": "benefit",
+          "settings": {
+            "icon": "✳",
+            "title": "Airflow comfort system",
+            "link": "#technology"
+          }
+        },
+        "item3": {
+          "type": "benefit",
+          "settings": {
+            "icon": "◇",
+            "title": "10-year limited warranty",
+            "link": "#faq"
+          }
+        },
+        "item4": {
+          "type": "benefit",
+          "settings": {
+            "icon": "↗",
+            "title": "Free shipping and returns",
+            "link": "#support"
+          }
+        }
+      },
+      "block_order": [
+        "item1",
+        "item2",
+        "item3",
+        "item4"
+      ]
+    },
+    "awards": {
+      "type": "lab-awards",
+      "settings": {}
+    },
+    "catalog": {
+      "type": "lab-catalog",
+      "settings": {},
+      "blocks": {
+        "item1": {
+          "type": "offer",
+          "settings": {
+            "title": "Stillroom Air Reserve",
+            "description": "Extra cushioning with a cooler-touch quilted cover.",
+            "label": "Premium cooling foam",
+            "badge": "Rest Event",
+            "price": "$729",
+            "compare": "$899",
+            "asset": "mattress-foam.jpg"
+          }
+        },
+        "item2": {
+          "type": "offer",
+          "settings": {
+            "title": "Stillroom Air Hybrid",
+            "description": "Pocket springs and responsive foam for easier movement.",
+            "label": "Cooling hybrid",
+            "badge": "Customer favorite",
+            "price": "$499",
+            "compare": "$569",
+            "asset": "room-oak.jpg"
+          }
+        },
+        "item3": {
+          "type": "offer",
+          "settings": {
+            "title": "Stillroom Drift Pro",
+            "description": "A balanced feel with a little more support through the middle.",
+            "label": "Firm cooling foam",
+            "badge": "Rest Event",
+            "price": "$529",
+            "compare": "$699",
+            "asset": "room-olive.jpg"
+          }
+        },
+        "item4": {
+          "type": "offer",
+          "settings": {
+            "title": "Stillroom Breeze",
+            "description": "A breathable layer of foam with a gently cushioned feel.",
+            "label": "Cooling foam",
+            "badge": "Best value",
+            "price": "$399",
+            "compare": "$479",
+            "asset": "linen-detail.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "item1",
+        "item2",
+        "item3",
+        "item4"
+      ]
+    },
+    "categories": {
+      "type": "lab-categories",
+      "settings": {},
+      "blocks": {
+        "item1": {
+          "type": "category",
+          "settings": {
+            "title": "Mattresses",
+            "link": "#catalog",
+            "asset": "mattress-foam.jpg"
+          }
+        },
+        "item2": {
+          "type": "category",
+          "settings": {
+            "title": "Bed frames",
+            "link": "#rooms",
+            "asset": "room-olive.jpg"
+          }
+        },
+        "item3": {
+          "type": "category",
+          "settings": {
+            "title": "Bedding & pillows",
+            "link": "#rooms",
+            "asset": "linen-detail.jpg"
+          }
+        },
+        "item4": {
+          "type": "category",
+          "settings": {
+            "title": "Bedroom bundles",
+            "link": "#rooms",
+            "asset": "room-oak.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "item1",
+        "item2",
+        "item3",
+        "item4"
+      ]
+    },
+    "quiz": {
+      "type": "lab-quiz",
+      "settings": {},
+      "blocks": {
+        "item1": {
+          "type": "answer",
+          "settings": {
+            "title": "Side sleeper",
+            "result": "Try Stillroom Breeze for gentle cushioning at the shoulder and hip."
+          }
+        },
+        "item2": {
+          "type": "answer",
+          "settings": {
+            "title": "Back sleeper",
+            "result": "Try Stillroom Drift Pro for a firmer, balanced feel."
+          }
+        },
+        "item3": {
+          "type": "answer",
+          "settings": {
+            "title": "Stomach sleeper",
+            "result": "Try Stillroom Air Hybrid for responsive support."
+          }
+        },
+        "item4": {
+          "type": "answer",
+          "settings": {
+            "title": "Combination sleeper",
+            "result": "Try Stillroom Air Reserve for a cushioned surface with room to move."
+          }
+        }
+      },
+      "block_order": [
+        "item1",
+        "item2",
+        "item3",
+        "item4"
+      ]
+    },
+    "technology": {
+      "type": "lab-technology",
+      "settings": {},
+      "blocks": {
+        "item1": {
+          "type": "layer",
+          "settings": {
+            "label": "Breathable cover",
+            "title": "A cooler first touch",
+            "description": "A light, breathable knit lets air move through the surface.",
+            "asset": "linen-detail.jpg"
+          }
+        },
+        "item2": {
+          "type": "layer",
+          "settings": {
+            "label": "Temperature layer",
+            "title": "Comfort that adjusts",
+            "description": "A layer designed to buffer temperature changes throughout the night.",
+            "asset": "mattress-foam.jpg"
+          }
+        },
+        "item3": {
+          "type": "layer",
+          "settings": {
+            "label": "Gel foam",
+            "title": "Pressure relief where it counts",
+            "description": "Responsive cushioning adapts as you change positions.",
+            "asset": "room-oak.jpg"
+          }
+        },
+        "item4": {
+          "type": "layer",
+          "settings": {
+            "label": "Vented base",
+            "title": "More room for air to move",
+            "description": "Channels through the lower layer let heat dissipate.",
+            "asset": "room-olive.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "item1",
+        "item2",
+        "item3",
+        "item4"
+      ]
+    },
+    "reviews": {
+      "type": "lab-reviews",
+      "settings": {},
+      "blocks": {
+        "item1": {
+          "type": "review",
+          "settings": {
+            "title": "Cooler by morning",
+            "description": "The new bed feels lighter and less stuffy, even with the same duvet.",
+            "author": "Alex R.",
+            "tag": "Cooling",
+            "asset": "room-oak.jpg"
+          }
+        },
+        "item2": {
+          "type": "review",
+          "settings": {
+            "title": "A comfortable upgrade",
+            "description": "We were looking for something soft enough to settle into with support underneath.",
+            "author": "Morgan T.",
+            "tag": "Firmness",
+            "asset": "room-olive.jpg"
+          }
+        },
+        "item3": {
+          "type": "review",
+          "settings": {
+            "title": "Easy guest room refresh",
+            "description": "It arrived rolled up and was easy to get upstairs.",
+            "author": "Sam E.",
+            "tag": "Quality",
+            "asset": "linen-detail.jpg"
+          }
+        },
+        "item4": {
+          "type": "review",
+          "settings": {
+            "title": "It feels balanced",
+            "description": "The surface is cushioned and the rest of the bed feels steady.",
+            "author": "Riley K.",
+            "tag": "Firmness",
+            "asset": "mattress-foam.jpg"
+          }
+        },
+        "item5": {
+          "type": "review",
+          "settings": {
+            "title": "Good through summer",
+            "description": "I noticed the most difference toward the end of the night.",
+            "author": "Taylor O.",
+            "tag": "Cooling",
+            "asset": "room-oak.jpg"
+          }
+        },
+        "item6": {
+          "type": "review",
+          "settings": {
+            "title": "A tidy finish",
+            "description": "The cover and stitched edges look good with our wooden platform.",
+            "author": "Drew D.",
+            "tag": "Quality",
+            "asset": "room-olive.jpg"
+          }
+        },
+        "item7": {
+          "type": "review",
+          "settings": {
+            "title": "The right amount of give",
+            "description": "It suits two people who like different levels of firmness.",
+            "author": "Jo B.",
+            "tag": "Firmness",
+            "asset": "linen-detail.jpg"
+          }
+        },
+        "item8": {
+          "type": "review",
+          "settings": {
+            "title": "Nicer after a long day",
+            "description": "We can keep our thicker duvet on a little longer this year.",
+            "author": "Casey N.",
+            "tag": "Cooling",
+            "asset": "mattress-foam.jpg"
+          }
+        },
+        "item9": {
+          "type": "review",
+          "settings": {
+            "title": "Solid edges",
+            "description": "The sides feel stable when I sit down to put my shoes on.",
+            "author": "Parker M.",
+            "tag": "Quality",
+            "asset": "room-oak.jpg"
+          }
+        },
+        "item10": {
+          "type": "review",
+          "settings": {
+            "title": "Easier to turn over",
+            "description": "The hybrid gives me enough lift to change sleeping position.",
+            "author": "Kim L.",
+            "tag": "Firmness",
+            "asset": "room-olive.jpg"
+          }
+        },
+        "item11": {
+          "type": "review",
+          "settings": {
+            "title": "A better fit for me",
+            "description": "The breathable cover was the main reason I tried it.",
+            "author": "Noor P.",
+            "tag": "Cooling",
+            "asset": "linen-detail.jpg"
+          }
+        },
+        "item12": {
+          "type": "review",
+          "settings": {
+            "title": "Simple to set up",
+            "description": "We placed it on the frame and left it to settle.",
+            "author": "Terry V.",
+            "tag": "Quality",
+            "asset": "mattress-foam.jpg"
+          }
+        },
+        "item13": {
+          "type": "review",
+          "settings": {
+            "title": "More even support",
+            "description": "It feels consistent from the edge to the middle of the bed.",
+            "author": "Jules G.",
+            "tag": "Firmness",
+            "asset": "room-oak.jpg"
+          }
+        },
+        "item14": {
+          "type": "review",
+          "settings": {
+            "title": "A lighter top layer",
+            "description": "The cover feels airy even with a thick quilt on top.",
+            "author": "Em C.",
+            "tag": "Cooling",
+            "asset": "linen-detail.jpg"
+          }
+        },
+        "item15": {
+          "type": "review",
+          "settings": {
+            "title": "Neat stitching",
+            "description": "The seam and cover have held up well through the first few weeks.",
+            "author": "Avery H.",
+            "tag": "Quality",
+            "asset": "mattress-foam.jpg"
+          }
+        },
+        "item16": {
+          "type": "review",
+          "settings": {
+            "title": "A softer landing",
+            "description": "I prefer the softer feel, particularly when sleeping on my side.",
+            "author": "Fin S.",
+            "tag": "Firmness",
+            "asset": "room-olive.jpg"
+          }
+        },
+        "item17": {
+          "type": "review",
+          "settings": {
+            "title": "Nice on warm nights",
+            "description": "I stopped switching to the cooler side of the bed during the night.",
+            "author": "Lee A.",
+            "tag": "Cooling",
+            "asset": "room-oak.jpg"
+          }
+        },
+        "item18": {
+          "type": "review",
+          "settings": {
+            "title": "Good fit on the frame",
+            "description": "It sits neatly inside our frame and the corners stayed square.",
+            "author": "Marley Q.",
+            "tag": "Quality",
+            "asset": "mattress-foam.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "item1",
+        "item2",
+        "item3",
+        "item4",
+        "item5",
+        "item6",
+        "item7",
+        "item8",
+        "item9",
+        "item10",
+        "item11",
+        "item12",
+        "item13",
+        "item14",
+        "item15",
+        "item16",
+        "item17",
+        "item18"
+      ]
+    },
+    "community": {
+      "type": "lab-ugc",
+      "settings": {},
+      "blocks": {
+        "story1": {
+          "type": "story",
+          "settings": {
+            "title": "A slow Sunday",
+            "author": "Maya R.",
+            "description": "We moved the bed closer to the window and made space for a slower start.",
+            "photo": "room-oak",
+            "clip": "ugc-room-oak.mp4",
+            "demo_product": "breeze"
+          }
+        },
+        "story2": {
+          "type": "story",
+          "settings": {
+            "title": "Reading corner for two",
+            "author": "Alex P.",
+            "description": "The darker frame gave the room a place to pause at the end of the day.",
+            "photo": "room-olive",
+            "clip": "none",
+            "demo_product": "hybrid"
+          }
+        },
+        "story3": {
+          "type": "story",
+          "settings": {
+            "title": "The linen reset",
+            "author": "Jules T.",
+            "description": "I changed the top layers and kept the firmer mattress underneath.",
+            "photo": "linen-detail",
+            "clip": "ugc-linen-detail.mp4",
+            "demo_product": "drift"
+          }
+        },
+        "story4": {
+          "type": "story",
+          "settings": {
+            "title": "A fresh guest room",
+            "author": "Quinn A.",
+            "description": "We set up a simple guest bed with a breathable base layer.",
+            "photo": "mattress-foam",
+            "clip": "none",
+            "demo_product": "breeze"
+          }
+        },
+        "story5": {
+          "type": "story",
+          "settings": {
+            "title": "First light",
+            "author": "Noor C.",
+            "description": "The oak tones and a supportive bed made the whole room feel settled.",
+            "photo": "hero-wide",
+            "clip": "none",
+            "demo_product": "hybrid"
+          }
+        },
+        "story6": {
+          "type": "story",
+          "settings": {
+            "title": "The quiet end of the day",
+            "author": "Casey M.",
+            "description": "A reading lamp and a firmer feel are the essentials in our room.",
+            "photo": "hero-mobile",
+            "clip": "none",
+            "demo_product": "drift"
+          }
+        }
+      },
+      "block_order": [
+        "story1",
+        "story2",
+        "story3",
+        "story4",
+        "story5",
+        "story6"
+      ]
+    },
+    "stories": {
+      "type": "lab-stories",
+      "settings": {},
+      "blocks": {
+        "item1": {
+          "type": "room",
+          "settings": {
+            "title": "The Sunday Room",
+            "price": "From $399",
+            "description": "Soft oatmeal linen and warm oak.",
+            "asset": "room-oak.jpg",
+            "link": "#catalog"
+          }
+        },
+        "item2": {
+          "type": "room",
+          "settings": {
+            "title": "Evening in Olive",
+            "price": "From $499",
+            "description": "A dark frame and quietly layered bedding.",
+            "asset": "room-olive.jpg",
+            "link": "#catalog"
+          }
+        },
+        "item3": {
+          "type": "room",
+          "settings": {
+            "title": "Linen on Linen",
+            "price": "From $79",
+            "description": "An easy mix of textures for all seasons.",
+            "asset": "linen-detail.jpg",
+            "link": "#catalog"
+          }
+        },
+        "item4": {
+          "type": "room",
+          "settings": {
+            "title": "A Quiet Start",
+            "price": "From $529",
+            "description": "Clean lines and a simple hybrid mattress.",
+            "asset": "mattress-foam.jpg",
+            "link": "#catalog"
+          }
+        },
+        "item5": {
+          "type": "room",
+          "settings": {
+            "title": "The Golden Hour",
+            "price": "From $729",
+            "description": "Oak, daylight and a grounding palette.",
+            "asset": "room-oak.jpg",
+            "link": "#catalog"
+          }
+        },
+        "item6": {
+          "type": "room",
+          "settings": {
+            "title": "The Guest Room",
+            "price": "From $399",
+            "description": "A flexible starter setup for overnight guests.",
+            "asset": "room-olive.jpg",
+            "link": "#catalog"
+          }
+        },
+        "item7": {
+          "type": "room",
+          "settings": {
+            "title": "Layers for Two",
+            "price": "From $119",
+            "description": "Neutral linens with extra cushions.",
+            "asset": "linen-detail.jpg",
+            "link": "#catalog"
+          }
+        },
+        "item8": {
+          "type": "room",
+          "settings": {
+            "title": "Room for the Weekend",
+            "price": "From $539",
+            "description": "An oak frame, cooling mattress and flax quilt.",
+            "asset": "room-oak.jpg",
+            "link": "#catalog"
+          }
+        },
+        "item9": {
+          "type": "room",
+          "settings": {
+            "title": "Soft Shadows",
+            "price": "From $449",
+            "description": "Warm neutrals with a subtle contrast between the frame and bedding.",
+            "asset": "room-olive.jpg",
+            "link": "#catalog"
+          }
+        },
+        "item10": {
+          "type": "room",
+          "settings": {
+            "title": "Under the Linen",
+            "price": "From $99",
+            "description": "Textured cotton and a light quilt for a calmer finish.",
+            "asset": "linen-detail.jpg",
+            "link": "#catalog"
+          }
+        }
+      },
+      "block_order": [
+        "item1",
+        "item2",
+        "item3",
+        "item4",
+        "item5",
+        "item6",
+        "item7",
+        "item8",
+        "item9",
+        "item10"
+      ]
+    },
+    "payments": {
+      "type": "lab-services",
+      "settings": {
+        "anchor": "payments",
+        "tint": true
+      },
+      "blocks": {
+        "item1": {
+          "type": "service",
+          "settings": {
+            "icon": "◈",
+            "title": "Pay monthly",
+            "description": "Find a sample monthly estimate under each featured price.",
+            "cta": "See estimates",
+            "link": "#catalog",
+            "chat": false
+          }
+        },
+        "item2": {
+          "type": "service",
+          "settings": {
+            "icon": "⊞",
+            "title": "Health spending accounts",
+            "description": "Check potential eligibility with your account administrator.",
+            "cta": "Read the FAQ",
+            "link": "#faq",
+            "chat": false
+          }
+        },
+        "item3": {
+          "type": "service",
+          "settings": {
+            "icon": "◐",
+            "title": "Lease to own",
+            "description": "Explore another way to spread payments in this sample catalog.",
+            "cta": "Ask support",
+            "link": "#support",
+            "chat": false
+          }
+        }
+      },
+      "block_order": [
+        "item1",
+        "item2",
+        "item3"
+      ]
+    },
+    "support": {
+      "type": "lab-services",
+      "settings": {
+        "title": "Here if you need us.",
+        "kicker": "Customer care",
+        "description": "Get help choosing a mattress or navigating delivery and returns.",
+        "anchor": "support"
+      },
+      "blocks": {
+        "item1": {
+          "type": "service",
+          "settings": {
+            "icon": "✳",
+            "title": "Live chat",
+            "description": "Pick a topic and see how the support widget responds.",
+            "cta": "Chat now",
+            "link": "",
+            "chat": true
+          }
+        },
+        "item2": {
+          "type": "service",
+          "settings": {
+            "icon": "↗",
+            "title": "Call support",
+            "description": "Use the example phone contact for delivery and trial questions.",
+            "cta": "Call 202-555-0144",
+            "link": "tel:+12025550144",
+            "chat": false
+          }
+        },
+        "item3": {
+          "type": "service",
+          "settings": {
+            "icon": "✉",
+            "title": "Email support",
+            "description": "Open an email draft for questions about setup, materials and orders.",
+            "cta": "Send an email",
+            "link": "mailto:care@stillroom.example",
+            "chat": false
+          }
+        }
+      },
+      "block_order": [
+        "item1",
+        "item2",
+        "item3"
+      ]
+    },
+    "faq": {
+      "type": "lab-faq",
+      "settings": {},
+      "blocks": {
+        "item1": {
+          "type": "question",
+          "settings": {
+            "title": "How do I choose a mattress?",
+            "answer": "Start with the sleep quiz and compare the comfort levels listed in the collection."
+          }
+        },
+        "item2": {
+          "type": "question",
+          "settings": {
+            "title": "What helps the mattress feel cooler?",
+            "answer": "The sample range uses a breathable cover, gel foam and ventilation channels in different combinations."
+          }
+        },
+        "item3": {
+          "type": "question",
+          "settings": {
+            "title": "How firm are the different mattresses?",
+            "answer": "Breeze is cushioned, Drift Pro is firmer, and Air Hybrid is designed to feel responsive."
+          }
+        },
+        "item4": {
+          "type": "question",
+          "settings": {
+            "title": "What works well for two people?",
+            "answer": "Compare the hybrid and foam options, including how each is designed to absorb movement."
+          }
+        },
+        "item5": {
+          "type": "question",
+          "settings": {
+            "title": "What is the 100-night trial?",
+            "answer": "The fictional trial demonstrates the sort of return and comfort policy a mattress retailer might offer."
+          }
+        },
+        "item6": {
+          "type": "question",
+          "settings": {
+            "title": "How do shipping and returns work?",
+            "answer": "This demo illustrates boxed shipping and a support-led returns flow."
+          }
+        },
+        "item7": {
+          "type": "question",
+          "settings": {
+            "title": "How can I care for the cover?",
+            "answer": "Follow the product care instructions and allow bedding to dry completely before use."
+          }
+        },
+        "item8": {
+          "type": "question",
+          "settings": {
+            "title": "Can I use an adjustable base?",
+            "answer": "Check the bed frame and mattress specifications for compatible sizes and settings."
+          }
+        },
+        "item9": {
+          "type": "question",
+          "settings": {
+            "title": "How do the payment estimates work?",
+            "answer": "The simulator divides the price across twelve months. Actual rates and terms depend on the provider."
+          }
+        },
+        "item10": {
+          "type": "question",
+          "settings": {
+            "title": "Can I use health spending funds?",
+            "answer": "Ask your account administrator what documentation and eligibility rules apply to your purchase."
+          }
+        }
+      },
+      "block_order": [
+        "item1",
+        "item2",
+        "item3",
+        "item4",
+        "item5",
+        "item6",
+        "item7",
+        "item8",
+        "item9",
+        "item10"
+      ]
+    },
+    "apps": {
+      "type": "lab-apps",
+      "settings": {}
+    },
+    "widgets": {
+      "type": "lab-widgets",
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "assurance",
+    "awards",
+    "catalog",
+    "categories",
+    "quiz",
+    "technology",
+    "reviews",
+    "community",
+    "stories",
+    "payments",
+    "support",
+    "faq",
+    "apps",
+    "widgets"
+  ]
+}

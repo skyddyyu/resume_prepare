@@ -1,0 +1,7 @@
+lab/
+node_modules/
+.lab-output/
+package.json
+package-lock.json
+README.md
+*.zip

@@ -1,0 +1,96 @@
+<div class="announcement">
+  <span>{{ section.settings.promotion | escape }}</span>
+  <a href="{{ routes.root_url }}#catalog">{{ section.settings.cta | escape }} ↗</a>
+</div>
+<header class="site-header">
+  <div class="site-nav shell">
+    <button type="button" class="icon-button nav-toggle" aria-controls="StoreMenu" aria-expanded="false" data-nav-toggle>{{ 'ui.menu' | t }}</button>
+    <a class="wordmark" href="{{ routes.root_url }}" aria-label="{{ section.settings.brand | escape }}">{{ section.settings.brand | escape }}<span>.</span></a>
+    <nav id="StoreMenu" class="main-menu" aria-label="Main menu">
+      {% for block in section.blocks %}
+        {% assign first_character = block.settings.url | slice: 0 %}
+        <a href="{% if first_character == '#' %}{{ routes.root_url }}{% endif %}{{ block.settings.url | default: routes.root_url | escape }}" {{ block.shopify_attributes }}>{{ block.settings.title | escape }}</a>
+      {% endfor %}
+      {% render 'lab-localization' %}
+    </nav>
+    <div class="nav-actions">
+      <details class="nav-search">
+        <summary>{{ 'ui.search' | t }}</summary>
+        <form action="{{ routes.search_url }}" method="get" role="search">
+          <input name="q" type="search" aria-label="{{ 'ui.search' | t }}" placeholder="{{ 'ui.search_placeholder' | t }}" required>
+          <button class="button" type="submit">{{ 'ui.search' | t }}</button>
+        </form>
+      </details>
+      <button class="bag-button" type="button" data-cart-open>{{ 'ui.cart' | t }} <span data-cart-count>{{ cart.item_count }}</span></button>
+    </div>
+  </div>
+</header>
+{% if request.page_type == 'index' %}
+  <div class="flash-bar">
+    <span>{{ section.settings.flash | escape }}</span>
+    <time data-countdown>{{ section.settings.countdown | escape }}</time>
+    <span class="flash-note">{{ section.settings.price_match | escape }}</span>
+  </div>
+{% endif %}
+{% schema %}
+{
+  "name": "Stillroom header",
+  "settings": [
+    {
+      "type": "text",
+      "id": "brand",
+      "label": "Brand name",
+      "default": "stillroom"
+    },
+    {
+      "type": "text",
+      "id": "promotion",
+      "label": "Announcement",
+      "default": "The Rest Event is on · Save on sleep essentials"
+    },
+    {
+      "type": "text",
+      "id": "cta",
+      "label": "Offer link text",
+      "default": "Explore offers"
+    },
+    {
+      "type": "text",
+      "id": "flash",
+      "label": "Countdown title",
+      "default": "Weekend offers end in"
+    },
+    {
+      "type": "text",
+      "id": "countdown",
+      "label": "Fallback timer",
+      "default": "01d : 06h : 24m : 00s"
+    },
+    {
+      "type": "text",
+      "id": "price_match",
+      "label": "Price match note",
+      "default": "30-day price match"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "link",
+      "name": "Menu link",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Label",
+          "default": "Mattresses"
+        },
+        {
+          "type": "text",
+          "id": "url",
+          "label": "Destination"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

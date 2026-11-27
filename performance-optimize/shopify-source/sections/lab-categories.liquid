@@ -1,0 +1,74 @@
+<section class="slice category-slice" id="categories">
+  <div class="shell">
+    {% render 'section-heading', eyebrow: section.settings.kicker, title: section.settings.title, description: section.settings.description %}
+    <div class="category-grid">
+      {% for block in section.blocks %}
+        <a class="category-tile" href="{{ block.settings.link | escape }}" data-reflow-card {{ block.shopify_attributes }}>
+          {% render 'lab-image', image: block.settings.image, asset: block.settings.asset, alt: '' %}
+          <span>{{ block.settings.title | escape }} <span aria-hidden="true">↗</span></span>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Shop by category",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Build your sleep space."
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Eyebrow",
+      "default": "Shop by category"
+    },
+    {
+      "type": "text",
+      "id": "description",
+      "label": "Description",
+      "default": "Start with the piece that makes the biggest difference."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Mattresses"
+        },
+        {
+          "type": "text",
+          "id": "link",
+          "label": "Destination",
+          "default": "#catalog"
+        },
+        {
+          "type": "text",
+          "id": "asset",
+          "label": "Bundled category image",
+          "default": "mattress-foam.jpg"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image override"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Shop by category"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,96 @@
+<section class="slice technology-slice" id="technology">
+  <div class="shell">
+    {% render 'section-heading', eyebrow: section.settings.kicker, title: section.settings.title, description: section.settings.description %}
+    <div class="technology-body">
+      <figure class="technology-video">
+        <video muted playsinline preload="{% if settings.lab_eager_media %}auto{% else %}none{% endif %}" controls poster="{{ 'linen-detail.jpg' | asset_url }}" aria-label="{{ 'ui.video_title' | t }}">
+          <source src="{{ 'room-loop.mp4' | asset_url }}" type="video/mp4">
+        </video>
+      </figure>
+      <div class="tech-grid">
+        {% for block in section.blocks %}
+          <article data-reflow-card {{ block.shopify_attributes }}>
+            {% render 'lab-image', image: block.settings.image, asset: block.settings.asset, alt: '' %}
+            <p class="eyebrow">{{ block.settings.label | escape }}</p>
+            <h3>{{ block.settings.title | escape }}</h3>
+            <p>{{ block.settings.description | escape }}</p>
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+    <a class="button button--outline button--light" href="#catalog">{{ section.settings.cta | escape }}</a>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Cooling technology",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "A cooler side to comfort."
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Eyebrow",
+      "default": "Inside the mattress"
+    },
+    {
+      "type": "text",
+      "id": "description",
+      "label": "Description",
+      "default": "Layers designed around airflow, pressure relief, and a more comfortable temperature."
+    },
+    {
+      "type": "text",
+      "id": "cta",
+      "label": "Link text",
+      "default": "Explore cooling mattresses"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "layer",
+      "name": "Technology layer",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Layer label",
+          "default": "Breathable cover"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading",
+          "default": "A cooler first touch"
+        },
+        {
+          "type": "text",
+          "id": "description",
+          "label": "Description",
+          "default": "A light, breathable knit lets air move through the surface."
+        },
+        {
+          "type": "text",
+          "id": "asset",
+          "label": "Bundled layer image",
+          "default": "linen-detail.jpg"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image override"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Cooling technology"
+    }
+  ]
+}
+{% endschema %}

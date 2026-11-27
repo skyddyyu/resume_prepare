@@ -1,0 +1,33 @@
+{% doc %}
+Shows the current language and the native Shopify Market selectors when alternate options exist.
+{% enddoc %}
+{% if localization.available_languages.size > 1 or localization.available_countries.size > 1 %}
+  <details class="nav-locale">
+    <summary>{{ localization.language.endonym_name | capitalize | escape }}</summary>
+    {% form 'localization', id: 'StillroomMarket' %}
+      {% if localization.available_languages.size > 1 %}
+        <label>
+          {{ 'ui.language' | t }}
+          <select name="language_code">
+            {% for language in localization.available_languages %}
+              <option value="{{ language.iso_code }}"{% if language.iso_code == localization.language.iso_code %} selected{% endif %}>{{ language.endonym_name | capitalize | escape }}</option>
+            {% endfor %}
+          </select>
+        </label>
+      {% endif %}
+      {% if localization.available_countries.size > 1 %}
+        <label>
+          {{ 'ui.country' | t }}
+          <select name="country_code">
+            {% for country in localization.available_countries %}
+              <option value="{{ country.iso_code }}"{% if country.iso_code == localization.country.iso_code %} selected{% endif %}>{{ country.name | escape }} · {{ country.currency.iso_code }}</option>
+            {% endfor %}
+          </select>
+        </label>
+      {% endif %}
+      <button class="button" type="submit">{{ 'ui.apply_locale' | t }}</button>
+    {% endform %}
+  </details>
+{% else %}
+  <span class="nav-locale">{{ localization.language.endonym_name | capitalize | escape }}</span>
+{% endif %}

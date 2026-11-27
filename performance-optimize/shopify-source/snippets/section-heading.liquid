@@ -1,0 +1,11 @@
+{% doc %}
+Renders the storefront section heading and optional description.
+@param {string} [eyebrow] - Short category label
+@param {string} title - Heading text
+@param {string} [description] - Supporting text
+{% enddoc %}
+<header class="section-heading">
+  {% if eyebrow != blank %}<p class="eyebrow">{{ eyebrow | escape }}</p>{% endif %}
+  <h2>{{ title | escape }}</h2>
+  {% if description != blank %}<p>{{ description | escape }}</p>{% endif %}
+</header>

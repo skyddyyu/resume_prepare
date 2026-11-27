@@ -1,0 +1,14 @@
+{% doc %}
+Renders an eager baseline image. An uploaded resource can override the demo photo.
+@param {image} [image] - Shopify image object
+@param {string} asset - Bundled JPEG filename
+@param {string} alt - Alternative text
+@param {string} [class_name] - CSS class
+{% enddoc %}
+{% comment %}theme-check-disable ImgWidthAndHeight{% endcomment %}
+{% if image != blank %}
+  <img src="{{ image | image_url: width: 1800 }}" alt="{{ alt | escape }}" class="{{ class_name }}" loading="eager">
+{% else %}
+  <img src="{{ asset | asset_url }}" alt="{{ alt | escape }}" class="{{ class_name }}" loading="eager">
+{% endif %}
+{% comment %}theme-check-enable ImgWidthAndHeight{% endcomment %}

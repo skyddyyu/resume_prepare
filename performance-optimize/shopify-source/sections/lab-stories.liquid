@@ -1,0 +1,121 @@
+<section class="slice room-section" id="rooms">
+  <div class="shell">
+    {% render 'section-heading', eyebrow: section.settings.kicker, title: section.settings.title, description: section.settings.description %}
+    <div class="story-rail rail">
+      {% for block in section.blocks %}
+        <article class="story-card" data-reflow-card {{ block.shopify_attributes }}>
+          {% render 'lab-image', image: block.settings.image, asset: block.settings.asset, alt: block.settings.title %}
+          <button class="story-hotspot" type="button" aria-label="{{ 'ui.shop_room' | t }} — {{ block.settings.title | escape }}" data-dialog-open="room-{{ section.id }}-{{ block.id }}">+</button>
+          <div class="story-caption"><h3>{{ block.settings.title | escape }}</h3><p>{{ block.settings.price | escape }}</p></div>
+        </article>
+        <dialog class="dialog room-dialog" id="room-{{ section.id }}-{{ block.id }}">
+          <div class="dialog-heading">
+            <h2>{{ block.settings.title | escape }}</h2>
+            <form method="dialog"><button class="icon-button" aria-label="{{ 'ui.close' | t }}">×</button></form>
+          </div>
+          {% render 'lab-image', image: block.settings.image, asset: block.settings.asset, alt: '' %}
+          <p>{{ block.settings.description | escape }}</p>
+          <p><strong>{{ block.settings.price | escape }}</strong></p>
+          {% if settings.lab_full_room_panels %}
+            {% render 'lab-room-sizes' %}
+          {% else %}
+            <div data-room-size-slot></div>
+          {% endif %}
+          <a class="button" data-dialog-link href="{{ block.settings.link | escape }}">{{ 'ui.shop' | t }}</a>
+        </dialog>
+      {% endfor %}
+    </div>
+    {% unless settings.lab_full_room_panels %}
+      <template data-room-size-template>{% render 'lab-room-sizes' %}</template>
+    {% endunless %}
+    <div class="story-video" data-player-host>
+      <h3>{{ section.settings.video_heading | escape }}</h3>
+      <p>{{ section.settings.video_copy | escape }}</p>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Stories and room shopping",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Rooms worth waking up in."
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Eyebrow",
+      "default": "Stillroom at home"
+    },
+    {
+      "type": "text",
+      "id": "description",
+      "label": "Description",
+      "default": "Explore the beds and linens behind each look."
+    },
+    {
+      "type": "text",
+      "id": "video_heading",
+      "label": "Player heading",
+      "default": "A closer look at the fabric"
+    },
+    {
+      "type": "text",
+      "id": "video_copy",
+      "label": "Player description",
+      "default": "A short film from the Stillroom studio."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "room",
+      "name": "Room story",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading",
+          "default": "The Sunday Room"
+        },
+        {
+          "type": "text",
+          "id": "price",
+          "label": "Price copy",
+          "default": "From $399"
+        },
+        {
+          "type": "text",
+          "id": "description",
+          "label": "Description",
+          "default": "A soft palette of oatmeal linen and warm oak."
+        },
+        {
+          "type": "text",
+          "id": "link",
+          "label": "Destination",
+          "default": "#catalog"
+        },
+        {
+          "type": "text",
+          "id": "asset",
+          "label": "Bundled room image",
+          "default": "room-oak.jpg"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image override"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Stories and room shopping"
+    }
+  ]
+}
+{% endschema %}

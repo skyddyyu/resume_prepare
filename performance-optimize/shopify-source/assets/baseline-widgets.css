@@ -1,0 +1,7 @@
+.vendor-installment-note { color: #645e51; font-size: .76rem; }
+.vendor-perk { padding: .55rem 1rem; min-height: 2.5rem; text-align: center; background: #eed8b4; font-size: .8rem; }
+.vendor-perk a { margin-inline-start: .7rem; }
+.vendor-email { position: fixed; z-index: 4; right: 1rem; bottom: 4.5rem; padding: .65rem .85rem; max-width: 16rem; background: #e5ceaa; color: #433123; border: 1px solid #a78461; }
+.vendor-email button { padding: 0 .15rem; margin-inline-start: .5rem; border: 0; background: transparent; color: inherit; }
+.vendor-recommendations { padding: .9rem; display: flex; justify-content: center; gap: .85rem; flex-wrap: wrap; background: #ebe0cf; }
+.vendor-recommendations a { font-size: .85rem; }

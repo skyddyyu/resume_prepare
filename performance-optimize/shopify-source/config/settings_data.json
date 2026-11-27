@@ -1,0 +1,118 @@
+{
+  "current": {
+    "lab_ugc_mode": "plugin",
+    "lab_optional_apps": true,
+    "lab_late_hero": true,
+    "lab_startup_work": true,
+    "lab_late_layout": true,
+    "lab_eager_modules": true,
+    "lab_eager_media": true,
+    "lab_full_room_panels": true,
+    "sections": {
+      "lab-header": {
+        "type": "lab-header",
+        "settings": {},
+        "blocks": {
+          "item1": {
+            "type": "link",
+            "settings": {
+              "title": "Cooling",
+              "url": "#technology"
+            }
+          },
+          "item2": {
+            "type": "link",
+            "settings": {
+              "title": "Mattresses",
+              "url": "#catalog"
+            }
+          },
+          "item3": {
+            "type": "link",
+            "settings": {
+              "title": "Bundles",
+              "url": "#rooms"
+            }
+          },
+          "item4": {
+            "type": "link",
+            "settings": {
+              "title": "Bed frames",
+              "url": "#categories"
+            }
+          },
+          "item5": {
+            "type": "link",
+            "settings": {
+              "title": "Bedding",
+              "url": "#categories"
+            }
+          },
+          "item6": {
+            "type": "link",
+            "settings": {
+              "title": "Why Stillroom",
+              "url": "#reviews"
+            }
+          },
+          "item7": {
+            "type": "link",
+            "settings": {
+              "title": "Rest Event",
+              "url": "#catalog"
+            }
+          }
+        },
+        "block_order": [
+          "item1",
+          "item2",
+          "item3",
+          "item4",
+          "item5",
+          "item6",
+          "item7"
+        ]
+      },
+      "lab-footer": {
+        "type": "lab-footer",
+        "settings": {},
+        "blocks": {
+          "item1": {
+            "type": "column",
+            "settings": {
+              "title": "Shop",
+              "links": "Mattresses~#catalog|Bed frames~#categories|Adjustable bases~#categories|Pillows~#categories"
+            }
+          },
+          "item2": {
+            "type": "column",
+            "settings": {
+              "title": "Explore",
+              "links": "Our story~#rooms|Sleep quiz~#quiz|Reviews~#reviews|Newsletter~#StillroomNewsletter"
+            }
+          },
+          "item3": {
+            "type": "column",
+            "settings": {
+              "title": "Support",
+              "links": "Contact~#support|FAQs~#faq|Financing~#payments|Warranty~#faq|Delivery and returns~#faq"
+            }
+          },
+          "item4": {
+            "type": "column",
+            "settings": {
+              "title": "Mattress guides",
+              "links": "Buying guide~#quiz|Materials~#technology|Firmness~#faq|Room ideas~#rooms"
+            }
+          }
+        },
+        "block_order": [
+          "item1",
+          "item2",
+          "item3",
+          "item4"
+        ]
+      }
+    }
+  }
+}

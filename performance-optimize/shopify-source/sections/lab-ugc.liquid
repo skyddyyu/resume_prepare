@@ -1,0 +1,218 @@
+{% assign mode = settings.lab_ugc_mode | default: 'plugin' %}
+{% unless mode == 'off' %}
+  {% liquid
+    assign vendor = settings.lab_vendor_origin | strip
+    assign vendor_last_character = vendor | slice: -1
+    if vendor_last_character == '/'
+      assign vendor_length = vendor | size | minus: 1
+      assign vendor = vendor | slice: 0, vendor_length
+    endif
+    assign sdk = 'ugc-plugin.js' | asset_url
+    assign css = 'ugc.css' | asset_url
+    assign feed = 'ugc-feed.json' | asset_url
+    assign view = 'ugc-view.js' | asset_url
+    assign demo_catalog = 'ugc-catalog.json' | asset_url
+    assign player_module = 'ugc-player.js' | asset_url
+    assign player_endpoint = ''
+    if mode == 'plugin'
+      assign css = 'ugc-vendor.css' | asset_url
+      assign view = 'ugc-vendor-view.js' | asset_url
+      if vendor != blank
+        assign sdk = vendor | append: '/vendors/ugc-plugin.js'
+        assign css = vendor | append: '/vendors/ugc-vendor.css'
+        assign feed = vendor | append: '/vendors/ugc-feed.json'
+        assign view = vendor | append: '/vendors/ugc-vendor-view.js'
+        assign demo_catalog = vendor | append: '/vendors/ugc-catalog.json'
+        assign player_module = vendor | append: '/vendors/ugc-player.js'
+        assign player_endpoint = vendor | append: '/vendors/vendor-player'
+      endif
+    endif
+  %}
+  <section class="slice shell ugc-section" id="community-stories" data-ugc-mode="{{ mode }}" data-ugc-state="pending"
+    {% if mode == 'native' %}
+    data-ugc-lazy-thumbs="{{ settings.lab_ugc_lazy_thumbnails }}"
+    data-ugc-lazy-players="{{ settings.lab_ugc_lazy_players }}"
+    data-ugc-optimize-products="{{ settings.lab_ugc_optimize_products }}"
+    {% endif %}
+    data-ugc-catalog="{{ demo_catalog | escape }}"
+    data-ugc-currency="{{ cart.currency.iso_code | default: shop.currency | escape }}"
+    data-ugc-view="{{ view | escape }}"
+    {% if mode == 'plugin' %}
+      data-ugc-vendor-media="{{ settings.lab_ugc_app_media_profile | default: 'standard' | escape }}"
+      {% if settings.lab_ugc_app_on_approach %}data-ugc-app-deferred data-ugc-sdk="{{ sdk | escape }}"{% endif %}
+      data-ugc-stylesheet="{{ css | escape }}"
+      data-ugc-feed="{{ feed | escape }}"
+      data-ugc-player-module="{{ player_module | escape }}"
+      data-ugc-player-endpoint="{{ player_endpoint | escape }}"
+      data-ugc-label-open="{{ 'ui.ugc_open' | t | escape }}"
+      data-ugc-label-close="{{ 'ui.close' | t | escape }}"
+      data-ugc-label-buy="{{ 'ui.ugc_demo_add' | t | escape }}"
+      data-ugc-label-shop="{{ 'ui.ugc_shop' | t | escape }}"
+      data-ugc-label-story="{{ 'ui.ugc_story_demo' | t | escape }}"
+      data-ugc-label-media-error="{{ 'ui.ugc_media_failed' | t | escape }}"
+    {% endif %}>
+    {% render 'section-heading', title: section.settings.title, description: section.settings.description %}
+    {% capture cards %}
+      {% for block in section.blocks %}
+        {% render 'lab-ugc-card', story: block, section_id: section.id, mode: mode %}
+      {% endfor %}
+    {% endcapture %}
+    {% if mode == 'plugin' %}
+      <p role="status" data-ugc-status data-ugc-error="{{ 'ui.ugc_unavailable' | t | escape }}">{{ 'ui.ugc_loading' | t }}</p>
+      <template data-ugc-template>{{ cards }}</template>
+      <div class="ugc-grid" data-ugc-grid></div>
+      {% if settings.lab_ugc_app_on_approach %}
+        <script src="{{ 'ugc-app-placement.js' | asset_url }}" defer></script>
+      {% else %}
+        <script src="{{ sdk | escape }}" defer></script>
+      {% endif %}
+    {% else %}
+      {{ css | stylesheet_tag }}
+      <div class="ugc-grid" data-ugc-grid>{{ cards }}</div>
+      <script src="{{ 'ugc-native.js' | asset_url }}" type="module"></script>
+    {% endif %}
+  </section>
+{% endunless %}
+{% schema %}
+{
+  "name": "Shoppable community",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Real rooms, restful nights."
+    },
+    {
+      "type": "text",
+      "id": "description",
+      "label": "Description",
+      "default": "Explore sample community stories and shop the products featured in each room."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "story",
+      "name": "Community story",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Story title",
+          "default": "A room to unwind in"
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Display name",
+          "default": "Stillroom community demo"
+        },
+        {
+          "type": "text",
+          "id": "description",
+          "label": "Story text",
+          "default": "A quiet corner with bedding and a low frame."
+        },
+        {
+          "type": "select",
+          "id": "photo",
+          "label": "Bundled story photo",
+          "default": "room-oak",
+          "options": [
+            {
+              "value": "room-oak",
+              "label": "Oak bedroom"
+            },
+            {
+              "value": "room-olive",
+              "label": "Olive bedroom"
+            },
+            {
+              "value": "linen-detail",
+              "label": "Linen details"
+            },
+            {
+              "value": "mattress-foam",
+              "label": "Mattress details"
+            },
+            {
+              "value": "hero-wide",
+              "label": "Morning bedroom"
+            },
+            {
+              "value": "hero-mobile",
+              "label": "Bedroom close-up"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "clip",
+          "label": "Bundled short video",
+          "default": "none",
+          "options": [
+            {
+              "value": "none",
+              "label": "Image story"
+            },
+            {
+              "value": "ugc-room-oak.mp4",
+              "label": "Oak bedroom"
+            },
+            {
+              "value": "ugc-linen-detail.mp4",
+              "label": "Linen close-up"
+            }
+          ]
+        },
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Shopify product"
+        },
+        {
+          "type": "select",
+          "id": "demo_product",
+          "label": "Fallback demo product",
+          "default": "breeze",
+          "options": [
+            {
+              "value": "breeze",
+              "label": "Stillroom Breeze"
+            },
+            {
+              "value": "hybrid",
+              "label": "Stillroom Air Hybrid"
+            },
+            {
+              "value": "drift",
+              "label": "Stillroom Drift Pro"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Shoppable community",
+      "blocks": [
+        {
+          "type": "story"
+        },
+        {
+          "type": "story"
+        },
+        {
+          "type": "story"
+        }
+      ]
+    }
+  ],
+  "enabled_on": {
+    "templates": [
+      "index"
+    ]
+  }
+}
+{% endschema %}

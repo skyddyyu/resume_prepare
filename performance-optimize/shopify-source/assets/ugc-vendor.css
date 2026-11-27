@@ -1,0 +1,19 @@
+.ugc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+
+.ugc-card { min-width: 0; overflow: hidden; background: #f3ecdf; border: 1px solid var(--line); }
+.ugc-cover { position: relative; display: block; width: 100%; padding: 0; border: 0; background: #e5d7bc; color: inherit; }
+.ugc-cover img { width: 100%; height: auto; aspect-ratio: 12 / 11; object-fit: cover; }
+.ugc-cover img:not([src]) { opacity: 0; }
+.ugc-play { position: absolute; bottom: .8rem; right: .8rem; width: 2.5rem; height: 2.5rem; display: grid; place-items: center; border-radius: 50%; color: #27251d; background: #fff7ea; }
+.ugc-card__copy { display: grid; align-content: start; gap: .6rem; padding: 1rem; }
+.ugc-author { color: var(--soft-ink); font-size: .85rem; }
+.ugc-card__copy strong { white-space: nowrap; }
+.ugc-dialog > img { width: 100%; max-height: 42vh; object-fit: cover; }
+.ugc-player { aspect-ratio: 16 / 9; background: #27251d; }
+.ugc-player > video, .ugc-player > iframe { display: block; border: 0; width: 100%; height: 100%; }
+@media (max-width: 850px) { .ugc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .ugc-grid { grid-template-columns: minmax(0, 1fr); } }

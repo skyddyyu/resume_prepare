@@ -1,0 +1,22 @@
+{% doc %}
+Renders the lead slide directly with a viewport-selected image.
+@param {block} slide - Campaign slide with desktop and mobile media
+{% enddoc %}
+{% liquid
+  assign desktop_url = slide.settings.asset | asset_url
+  assign mobile_url = slide.settings.mobile_asset | asset_url
+  assign desktop_width = 2658
+  assign desktop_height = 1329
+  if slide.settings.image != blank
+    assign desktop_url = slide.settings.image | image_url: width: 1800
+    assign desktop_width = slide.settings.image.width
+    assign desktop_height = slide.settings.image.height
+  endif
+  if slide.settings.mobile_image != blank
+    assign mobile_url = slide.settings.mobile_image | image_url: width: 900
+  endif
+%}
+<picture>
+  <source media="(max-width: 700px)" srcset="{{ mobile_url | escape }}">
+  <img class="hero-slide__photo" src="{{ desktop_url | escape }}" alt="{{ slide.settings.alt | escape }}" width="{{ desktop_width }}" height="{{ desktop_height }}" fetchpriority="high" loading="eager">
+</picture>

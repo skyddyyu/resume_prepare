@@ -1,0 +1,13 @@
+<section class="slice shell secondary-page">
+  <h1 class="page-heading">{{ collection.title | escape }}</h1>
+  {% paginate collection.products by 24 %}
+    <ul>
+      {% for item in collection.products %}
+        <li><a href="{{ item.url }}">{{ item.title | escape }}</a> · {{ item.price | money }}</li>
+      {% else %}
+        <li>{{ 'ui.no_results' | t }}</li>
+      {% endfor %}
+    </ul>
+    {{ paginate | default_pagination }}
+  {% endpaginate %}
+</section>

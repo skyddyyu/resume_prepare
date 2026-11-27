@@ -1,0 +1,47 @@
+<section class="slice shell press" aria-label="{{ section.settings.title | escape }}">
+  {% render 'section-heading', eyebrow: section.settings.kicker, title: section.settings.title, description: section.settings.description %}
+  {% assign mentions = section.settings.mentions | split: '|' %}
+  {% for row in (1..2) %}
+    <div class="press-row" {% if row == 2 %}aria-hidden="true"{% endif %}>
+      {% for mention in mentions %}
+        <span>{{ mention | strip | escape }}</span>
+      {% endfor %}
+    </div>
+  {% endfor %}
+</section>
+{% schema %}
+{
+  "name": "Press and awards",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Good rest gets noticed"
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Eyebrow",
+      "default": "In the press"
+    },
+    {
+      "type": "text",
+      "id": "description",
+      "label": "Description",
+      "default": "Editorial mentions from our fictional catalog."
+    },
+    {
+      "type": "textarea",
+      "id": "mentions",
+      "label": "Names separated by |",
+      "default": "The Rest Edit|Room & Ritual|Homefield|Everyday Interiors|The Weekend Journal|House Notes|Rest Well|Modern Dwelling|The Calm Edit|Room Review|Living Journal|Sunday Home"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Press and awards"
+    }
+  ]
+}
+{% endschema %}

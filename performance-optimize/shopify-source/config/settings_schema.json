@@ -1,0 +1,36 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Stillroom Performance Lab",
+    "theme_version": "1.2.1",
+    "theme_author": "Stillroom Lab",
+    "theme_support_email": "support@stillroom.example",
+    "theme_documentation_url": "https://shopify.dev/docs/storefronts/themes/best-practices/performance"
+  },
+  {
+    "name": "Performance lab",
+    "settings": [
+      {"type": "text", "id": "lab_vendor_origin", "label": "Lab vendor service origin", "info": "Optional HTTP(S) origin of the included vendor simulator. Empty uses bundled vendor assets."},
+      {"type": "checkbox", "id": "lab_optional_apps", "label": "Enable optional marketing integrations", "default": true},
+      {"type": "checkbox", "id": "lab_late_hero", "label": "Delay discovery of the lead image", "default": true},
+      {"type": "checkbox", "id": "lab_startup_work", "label": "Run heavy app startup work", "default": true},
+      {"type": "checkbox", "id": "lab_late_layout", "label": "Insert delivery content after first paint", "default": true},
+      {"type": "checkbox", "id": "lab_eager_modules", "label": "Load feature modules on navigation", "default": true},
+      {"type": "checkbox", "id": "lab_eager_media", "label": "Load both below-fold players on navigation", "default": true},
+      {"type": "checkbox", "id": "lab_full_room_panels", "label": "Render every room's size guide up front", "default": true}
+    ]
+  },
+  {
+    "name": "Shoppable UGC lab",
+    "settings": [
+      {"type":"select","id":"lab_ugc_mode","label":"UGC implementation","default":"plugin","options":[{"value":"plugin","label":"Simulated app block"},{"value":"native","label":"Theme section"},{"value":"off","label":"Off"}]},
+      {"type":"header","content":"Native section only"},
+      {"type":"checkbox","id":"lab_ugc_lazy_thumbnails","label":"Use smaller thumbnails on approach","default":false},
+      {"type":"checkbox","id":"lab_ugc_lazy_players","label":"Load players when a story is opened","default":false},
+      {"type":"checkbox","id":"lab_ugc_optimize_products","label":"Use Liquid product data","default":false},
+      {"type":"header","content":"Simulated app only"},
+      {"type":"checkbox","id":"lab_ugc_app_on_approach","label":"Mount app when approaching the section","info":"This simulator supports delayed initialization. Use it with a real app only if the vendor offers it.","default":false},
+      {"type":"select","id":"lab_ugc_app_media_profile","label":"Vendor media setting","default":"standard","options":[{"value":"standard","label":"Standard"},{"value":"light","label":"Light media"}]}
+    ]
+  }
+]

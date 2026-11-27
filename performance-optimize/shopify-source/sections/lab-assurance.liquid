@@ -1,0 +1,51 @@
+<section class="assurance" aria-label="{{ section.settings.label | escape }}">
+  <div class="shell assurance-row">
+    {% for block in section.blocks %}
+      <a href="{{ block.settings.link | escape }}" {{ block.shopify_attributes }}><span aria-hidden="true">{{ block.settings.icon | escape }}</span>{{ block.settings.title | escape }}</a>
+    {% endfor %}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Shopping assurances",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Accessible label",
+      "default": "Shopping assurances"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "benefit",
+      "name": "Assurance",
+      "settings": [
+        {
+          "type": "text",
+          "id": "icon",
+          "label": "Symbol",
+          "default": "✳"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Text",
+          "default": "100-night trial"
+        },
+        {
+          "type": "text",
+          "id": "link",
+          "label": "Destination",
+          "default": "#faq"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Shopping assurances"
+    }
+  ]
+}
+{% endschema %}

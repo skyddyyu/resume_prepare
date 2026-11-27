@@ -1,0 +1,12 @@
+{% doc %}
+Renders the cart controls for both Shopify products and the temporary demo cart.
+{% enddoc %}
+<dialog class="drawer" id="cart-drawer" data-cart-root="{{ routes.root_url }}" data-cart-url="{{ routes.cart_url }}" data-empty="{{ 'ui.empty' | t | escape }}" data-remove="{{ 'ui.remove' | t | escape }}" data-error="{{ 'ui.cart_error' | t | escape }}">
+  <div class="dialog-heading">
+    <h2>{{ 'ui.cart' | t }}</h2>
+    <form method="dialog"><button class="icon-button" aria-label="{{ 'ui.close' | t }}">×</button></form>
+  </div>
+  <p class="form-notice" data-cart-notice role="status" hidden></p>
+  <ul class="cart-items" data-cart-items></ul>
+  <a class="button" data-real-cart href="{{ routes.cart_url }}">{{ 'ui.view_cart' | t }}</a>
+</dialog>

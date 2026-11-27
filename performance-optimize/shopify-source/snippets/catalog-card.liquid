@@ -1,0 +1,44 @@
+{% doc %}
+Renders a published Shopify product or a bundled demonstration offer.
+@param {block} block - Product offer block
+{% enddoc %}
+{% liquid
+  assign item = block.settings.product
+  assign title = item.title | default: block.settings.title
+  assign image = block.settings.image | default: item.featured_image
+  assign price = block.settings.price
+  assign compare = block.settings.compare
+  if item != blank
+    assign variant = item.selected_or_first_available_variant
+    assign price = variant.price | money
+    assign compare = blank
+    if variant.compare_at_price != blank
+      if variant.compare_at_price > variant.price
+        assign compare = variant.compare_at_price | money
+      endif
+    endif
+  endif
+%}
+<article class="catalog-card" data-reflow-card {{ block.shopify_attributes }}>
+  <div class="catalog-card__media">
+    {% render 'lab-image', image: image, asset: block.settings.asset, alt: title %}
+    {% if block.settings.badge != blank %}<span class="badge">{{ block.settings.badge | escape }}</span>{% endif %}
+  </div>
+  <div class="catalog-card__content">
+    <p class="eyebrow">{{ block.settings.label | escape }}</p>
+    <h3>{% if item != blank %}<a href="{{ item.url }}">{{ title | escape }}</a>{% else %}{{ title | escape }}{% endif %}</h3>
+    <p>{{ block.settings.description | escape }}</p>
+    <p class="money"><strong>{{ price | escape }}</strong>{% if compare != blank %} <s>{{ compare | escape }}</s>{% endif %}</p>
+    <p class="catalog-card__finance" data-finance-price="{{ price | escape }}" {% if item != blank %}data-finance-amount="{{ variant.price }}" data-finance-currency="{{ cart.currency.iso_code | default: shop.currency }}"{% endif %}>{{ 'ui.payments' | t }}</p>
+    {% if item == blank %}
+      <button class="button button--outline" type="button" data-demo-add="{{ block.id }}" data-title="{{ title | escape }}" data-price="{{ price | escape }}">{{ 'ui.quick_add' | t }}</button>
+    {% elsif variant.available %}
+      {% form 'product', item, data-product-form: '' %}
+        <input type="hidden" name="id" value="{{ variant.id }}">
+        <button class="button button--outline" type="submit">{{ 'ui.quick_add' | t }}</button>
+      {% endform %}
+    {% else %}
+      <p>{{ 'ui.sold_out' | t }}</p>
+    {% endif %}
+  </div>
+</article>

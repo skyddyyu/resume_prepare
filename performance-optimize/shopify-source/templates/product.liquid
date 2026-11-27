@@ -1,0 +1,27 @@
+<section class="slice shell secondary-page product-page">
+  <div>
+    {% if product.featured_image != blank %}
+      {{ product.featured_image | image_url: width: 1000 | image_tag }}
+    {% endif %}
+  </div>
+  <div>
+    <h1 class="page-heading">{{ product.title | escape }}</h1>
+    <p>{{ product.price | money }}</p>
+    <div>{{ product.description }}</div>
+    {% if product.available %}
+      {% form 'product', product, data-product-form: '' %}
+        <label for="ProductVariant">{{ 'ui.size' | t }}</label>
+        <select id="ProductVariant" name="id">
+          {% for variant in product.variants %}
+            <option value="{{ variant.id }}"{% unless variant.available %} disabled{% endunless %}{% if variant == product.selected_or_first_available_variant %} selected{% endif %}>{{ variant.title | escape }} · {{ variant.price | money }}</option>
+          {% endfor %}
+        </select>
+        <label for="Quantity">{{ 'ui.quantity' | t }}</label>
+        <input id="Quantity" name="quantity" type="number" value="1" min="1">
+        <button class="button" type="submit">{{ 'ui.quick_add' | t }}</button>
+      {% endform %}
+    {% else %}
+      <p>{{ 'ui.sold_out' | t }}</p>
+    {% endif %}
+  </div>
+</section>

@@ -1,0 +1,112 @@
+<section class="slice shell" id="reviews" data-reviews>
+  {% render 'section-heading', eyebrow: section.settings.kicker, title: section.settings.title, description: section.settings.description %}
+  <div class="filters" aria-label="{{ section.settings.filter_label | escape }}">
+    <button class="pill" type="button" data-review-filter="all" aria-pressed="true">{{ 'ui.reviews_all' | t }}</button>
+    {% assign tags = section.settings.tags | split: '|' %}
+    {% for tag in tags %}
+      <button class="pill" type="button" data-review-filter="{{ tag | handleize }}" aria-pressed="false">{{ tag | escape }}</button>
+    {% endfor %}
+  </div>
+  <div class="scroll-controls">
+    <button class="icon-button" type="button" data-scroll="previous" data-rail="review-rail-{{ section.id }}" aria-label="{{ 'ui.previous' | t }}">←</button>
+    <button class="icon-button" type="button" data-scroll="next" data-rail="review-rail-{{ section.id }}" aria-label="{{ 'ui.next' | t }}">→</button>
+  </div>
+  <div class="review-rail rail" id="review-rail-{{ section.id }}">
+    {% for block in section.blocks %}
+      <article class="review-card" data-review="{{ block.settings.tag | handleize }}" data-reflow-card {{ block.shopify_attributes }}>
+        {% render 'lab-image', image: block.settings.image, asset: block.settings.asset, alt: '' %}
+        <div class="review-copy">
+          <p class="stars" aria-label="5 out of 5 stars">★★★★★</p>
+          <h3>{{ block.settings.title | escape }}</h3>
+          <p>{{ block.settings.description | escape }}</p>
+          <p><strong>{{ block.settings.author | escape }}</strong> · {{ 'ui.review_demo' | t }}</p>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Customer review wall",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Good nights, in good company."
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Eyebrow",
+      "default": "From the bedroom"
+    },
+    {
+      "type": "text",
+      "id": "description",
+      "label": "Description",
+      "default": "Sample customer stories about cooling, construction and comfort."
+    },
+    {
+      "type": "text",
+      "id": "tags",
+      "label": "Filters separated by |",
+      "default": "Cooling|Quality|Firmness"
+    },
+    {
+      "type": "text",
+      "id": "filter_label",
+      "label": "Accessible filter label",
+      "default": "Filter reviews"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "My room feels brand new"
+        },
+        {
+          "type": "text",
+          "id": "description",
+          "label": "Review",
+          "default": "I found the softer feel I was after without losing support."
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Author",
+          "default": "Jamie R."
+        },
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "Filter",
+          "default": "Cooling"
+        },
+        {
+          "type": "text",
+          "id": "asset",
+          "label": "Bundled review image",
+          "default": "room-oak.jpg"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image override"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Customer review wall"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,49 @@
+@import url("baseline-widgets.css");
+
+@font-face {
+  font-family: 'Lab Newsreader';
+  src: url('newsreader-400.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Lab Newsreader';
+  src: url('newsreader-700.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Lab DM Sans';
+  src: url('dm-sans-400.woff2') format('woff2');
+  font-weight: 400 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Lab DM Sans';
+  src: url('dm-sans-700.woff2') format('woff2');
+  font-weight: 600 900;
+  font-display: swap;
+}
+
+:root {
+  --serif: 'Lab Newsreader', Georgia, 'Times New Roman', serif;
+  --sans: 'Lab DM Sans', system-ui, sans-serif;
+}
+
+.hero-slide[data-slide] .hero-slide__photo {
+  filter: saturate(.94) contrast(1.02);
+}
+
+.press-row { filter: drop-shadow(0 3px 13px #53463130); }
+
+.catalog-card[data-reflow-card] {
+  box-shadow: 0 10px 30px #38281620;
+}
+
+.tech-grid article:hover, .story-card:hover {
+  filter: contrast(1.03) drop-shadow(0 8px 20px #211c144d);
+}
+
