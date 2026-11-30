@@ -1,5 +1,14 @@
-{% assign mode = settings.lab_ugc_mode | default: 'plugin' %}
-{% unless mode == 'off' %}
+{% liquid
+  assign mode = section.settings.implementation
+  assign ugc_enabled = true
+  if section.settings.ugc_enabled == false or mode == 'off'
+    assign ugc_enabled = false
+  endif
+  if mode != 'native'
+    assign mode = 'plugin'
+  endif
+%}
+{% if ugc_enabled %}
   {% liquid
     assign vendor = settings.lab_vendor_origin | strip
     assign vendor_last_character = vendor | slice: -1
@@ -72,11 +81,32 @@
       <script src="{{ 'ugc-native.js' | asset_url }}" type="module"></script>
     {% endif %}
   </section>
-{% endunless %}
+{% elsif request.design_mode %}
+  <section class="slice shell">
+    {% render 'section-heading', title: section.settings.title %}
+    <p>{{ 'ui.ugc_disabled_editor' | t }}</p>
+  </section>
+{% endif %}
 {% schema %}
 {
-  "name": "Shoppable community",
+  "name": "Shoppable UGC",
   "settings": [
+    {
+      "type": "select",
+      "id": "implementation",
+      "label": "UGC implementation",
+      "default": "plugin",
+      "options": [
+        { "value": "plugin", "label": "Simulated app block" },
+        { "value": "native", "label": "Theme section" }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "ugc_enabled",
+      "label": "Enable UGC",
+      "default": true
+    },
     {
       "type": "text",
       "id": "title",
@@ -195,7 +225,7 @@
   ],
   "presets": [
     {
-      "name": "Shoppable community",
+      "name": "Shoppable UGC",
       "blocks": [
         {
           "type": "story"

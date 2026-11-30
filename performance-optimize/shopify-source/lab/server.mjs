@@ -11,8 +11,8 @@ const vendorOnly = process.argv.includes("--vendor-only");
 const bundled = process.env.LAB_VENDOR_MODE === "bundled" && !vendorOnly;
 const control = process.env.LAB_MVP_CONTROL === "1";
 const ugcSettings = {};
-const ugcMode = process.env.LAB_UGC_MODE;
-if (["plugin", "native", "off"].includes(ugcMode)) ugcSettings.lab_ugc_mode = ugcMode;
+const requestedUgcMode = process.env.LAB_UGC_MODE;
+const ugcMode = ["plugin", "native", "off"].includes(requestedUgcMode) ? requestedUgcMode : undefined;
 const mediaProfile = process.env.LAB_UGC_APP_MEDIA_PROFILE;
 if (["standard", "light"].includes(mediaProfile)) ugcSettings.lab_ugc_app_media_profile = mediaProfile;
 for (const [env, setting] of [
@@ -160,7 +160,7 @@ if (!vendorOnly) {
       send(response, 303, "text/plain", "", { Location: "/?subscribed=1#StillroomNewsletter" });
     } else if (["/", "/cart", "/search"].includes(url.pathname) && ["GET", "HEAD"].includes(request.method)) {
       if (htmlDelay > 0) await wait(htmlDelay);
-      const html = await render(url, { vendorOrigin, extrasOverride, control, ugcSettings });
+      const html = await render(url, { vendorOrigin, extrasOverride, control, ugcMode, ugcSettings });
       send(response, 200, "text/html; charset=utf-8", request.method === "HEAD" ? "" : html, { "Cache-Control": "no-store" });
     } else {
       send(response, url.pathname === "/favicon.ico" ? 204 : 404, "text/plain", "Not found");

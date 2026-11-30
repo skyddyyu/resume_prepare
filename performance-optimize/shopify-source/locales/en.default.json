@@ -59,6 +59,7 @@
     "frame_width": "Mattress width",
     "frame_length": "Mattress length",
     "ugc_loading": "Loading community stories…",
+    "ugc_disabled_editor": "Choose an implementation and turn on Enable UGC to show this section.",
     "ugc_unavailable": "Community stories are temporarily unavailable.",
     "ugc_open": "Open story",
     "ugc_story_demo": "Demo story",

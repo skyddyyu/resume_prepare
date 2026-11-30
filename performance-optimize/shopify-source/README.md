@@ -25,6 +25,8 @@ shopify theme dev --store YOUR-DEV-STORE.myshopify.com
 
 在开发主题打开预览后再跑分。用 Network 确认页面已加载 `home-startup.js`，并在 Console 确认 `PerfLab.report().markers` 中至少有 `startup:pass-1` 和 `hero:media-discovered`。预览地址可能带 `preview_theme_id`，复制链接时保留这个参数。Theme Editor 的 iframe 和线上已发布主题是不同的测试入口。
 
+更新已有主题时，可以用 `--nodelete` 保留仅存在于远端的文件。此项目也通过 `.shopifyignore` 排除了由商店管理的 `templates/gift_card.liquid`。推送 `config/settings_data.json` 会写入本地主题设置。如果商店侧编辑过这些设置，先核对差异。[Shopify CLI theme push](https://shopify.dev/docs/api/shopify-cli/theme/theme-push)
+
 需要对比独立供应商源时，运行 `npm run vendors`，通过开发环境的 HTTPS 反向代理提供 `/vendors/` 路径，然后将代理的 origin 写入主题设置 **Lab vendor service origin**。本机的 HTTP 地址只用于本地预览。跟踪脚本只在演示同意开启后记录本地标记，具体同意状态可通过页脚 **Cookie settings** 切换。模拟同意管理和分期显示用于练习，不代表可用于生产的合规或支付集成。
 
 ## 首页模块
@@ -80,17 +82,19 @@ shopify theme dev --store YOUR-DEV-STORE.myshopify.com
 
 ## 可购物 UGC
 
-评价墙和场景购之间新增了独立的 *Real rooms, restful nights.*。六条故事都用随主题提供的素材，其中两条能播放短视频。每条故事都关联三款演示商品之一，可直接加入演示购物袋。在 Theme Editor 打开 **Shoppable community** section，给每条 Story 指定 Shopify 商品后，卡片会显示实际商品并链接到该商品页。真实商品的基线数据请求使用有语言前缀的 Shopify Ajax Product API。[Shopify Product Ajax API](https://shopify.dev/docs/api/ajax/reference/product)
+评价墙和场景购之间新增了独立的 *Real rooms, restful nights.*。六条故事都用随主题提供的素材，其中两条能播放短视频。每条故事都关联三款演示商品之一，可直接加入演示购物袋。在 Theme Editor 打开 **Shoppable UGC** section，给每条 Story 指定 Shopify 商品后，卡片会显示实际商品并链接到该商品页。真实商品的基线数据请求使用有语言前缀的 Shopify Ajax Product API。[Shopify Product Ajax API](https://shopify.dev/docs/api/ajax/reference/product)
 
 ### 切换实现和关闭
 
-在主题编辑器打开 **Theme settings → Shoppable UGC lab → UGC implementation**。
+在主题编辑器选择 **首页 → Shoppable UGC → UGC implementation**，可选 **Simulated app block**（默认）和 **Theme section** 两种方案。用区块里的 **Enable UGC** 单独启停。**主题设置 → Shoppable UGC lab** 提供两套性能选项。升级后如果之前使用了继承主题设置，请在首页区块明确选择要保留的方案和启用状态。
+
+如果首页入口未显示，先确认编辑器打开的是完成推送的主题和首页模板。主题设置组来自 `config/settings_schema.json`，首页区块的设置来自 `sections/lab-ugc.liquid`。切换后保存并刷新预览，尤其是在测量插件脚本加载时。[Shopify 主题编辑器](https://shopify.dev/docs/storefronts/themes/tools/online-editor)
 
 | 设置值 | 页面行为 |
 | --- | --- |
 | `plugin`（默认） | Liquid 输出挂载点和惰性故事数据。模拟 App 从自己的资源加载样式、生成卡片并处理商品和播放器。默认本地预览从独立供应商源请求，开发主题可用自带 CDN 资产或 HTTPS 模拟供应商源 |
 | `native` | Liquid 直接输出故事和商品卡。主题本身加载交互模块，视频使用 HTML `video` |
-| `off` | Liquid 不输出 UGC 挂载点、故事、脚本或样式。首页其它模块保持可用 |
+| 关闭 **Enable UGC**（本地 `off`） | Liquid 不输出 UGC 挂载点、故事、脚本或样式。首页其它模块保持可用 |
 
 复测关闭效果时，保存后打开预览页并清缓存重载。模拟开关在服务端停止注入，因此 Network 里应没有任何 UGC 请求。接入真实 Shopify App 时，内嵌在页面的 App Block 应在对应 section 移除；由 App Embed 注入的脚本在 **App embeds** 中禁用。[Shopify Theme App Extensions](https://shopify.dev/docs/apps/build/online-store/theme-app-extensions/configuration)
 
@@ -110,7 +114,7 @@ shopify theme dev --store YOUR-DEV-STORE.myshopify.com
 
 | MVP | 商家能做的操作 | Network 与 Lighthouse 验收 |
 | --- | --- | --- |
-| 启用范围 | 用 `Off` 停止插件注入 | 清缓存重载，UGC 请求为零。这是测量插件增量成本的参照 |
+| 启用范围 | 关闭 **Enable UGC**，停止插件注入 | 清缓存重载，UGC 请求为零。这是测量插件增量成本的参照 |
 | 挂载时机 | 模拟 SDK 允许延迟启动时，启用 **Mount app when approaching the section** | 导航只请求主题侧的小挂载器；滚到模块附近才出现 SDK、feed、CSS 和后续请求，再检查购买入口 |
 | 媒体能力 | 在供应商媒体选项选 **Light media**，模拟供应商自带的轻量媒体模式 | 初始不取六张原图和播放器，滚到模块看小图，打开视频看播放器请求。供应商商品请求保持原样 |
 | 重复商品请求 | 用 Network 记录六次目录调用及 Initiator，交给供应商评估接口合并 | 本模拟供应商没有公开商品批处理选项。保留六个请求作为待解决的供应商问题 |

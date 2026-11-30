@@ -71,10 +71,14 @@ export function makeRenderer(root) {
   engine.registerFilter("default_errors", () => "");
   engine.registerFilter("default_pagination", () => "");
 
-  async function sectionHtml(id, definition, globals) {
+  async function sectionHtml(id, definition, globals, ugcMode) {
     const liquid = await source("sections/" + definition.type + ".liquid");
     const schema = parseJson(liquid.match(schemaTag)[1]);
     const settings = { ...settingDefaults(schema.settings), ...definition.settings };
+    if (definition.type === "lab-ugc" && ugcMode) {
+      settings.ugc_enabled = ugcMode !== "off";
+      if (settings.ugc_enabled) settings.implementation = ugcMode;
+    }
     const blocks = (definition.block_order || []).filter(key => !definition.blocks[key]?.disabled).map(key => {
       const block = definition.blocks[key];
       const defaults = settingDefaults(schema.blocks?.find(type => type.type === block.type)?.settings);
@@ -84,7 +88,7 @@ export function makeRenderer(root) {
     return '<div id="' + sectionIds(id) + '" class="shopify-section">' + result + "</div>";
   }
 
-  return async function render(url, { vendorOrigin, extrasOverride, control = false, ugcSettings = {} }) {
+  return async function render(url, { vendorOrigin, extrasOverride, control = false, ugcMode, ugcSettings = {} }) {
     const [layout, index, config, locale, schema] = await Promise.all([
       source("layout/theme.liquid"), source("templates/index.json").then(parseJson),
       source("config/settings_data.json").then(parseJson), source("locales/en.default.json").then(parseJson),
@@ -115,7 +119,7 @@ export function makeRenderer(root) {
     };
     const sections = config.current.sections;
     const blocks = pageType === "index"
-      ? Promise.all(index.order.filter(id => !index.sections[id].disabled).map(id => sectionHtml(id, index.sections[id], globals))).then(parts => parts.join("\n"))
+      ? Promise.all(index.order.filter(id => !index.sections[id].disabled).map(id => sectionHtml(id, index.sections[id], globals, ugcMode))).then(parts => parts.join("\n"))
       : source("templates/" + pageType + ".liquid").then(content => engine.parseAndRender(markup(content), {}, { globals }));
     const [header_html, footer_html, content_for_layout] = await Promise.all([
       sectionHtml("lab-header", sections["lab-header"], globals),

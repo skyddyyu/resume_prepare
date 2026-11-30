@@ -2,7 +2,7 @@
   {
     "name": "theme_info",
     "theme_name": "Stillroom Performance Lab",
-    "theme_version": "1.2.1",
+    "theme_version": "1.2.3",
     "theme_author": "Stillroom Lab",
     "theme_support_email": "support@stillroom.example",
     "theme_documentation_url": "https://shopify.dev/docs/storefronts/themes/best-practices/performance"
@@ -23,7 +23,6 @@
   {
     "name": "Shoppable UGC lab",
     "settings": [
-      {"type":"select","id":"lab_ugc_mode","label":"UGC implementation","default":"plugin","options":[{"value":"plugin","label":"Simulated app block"},{"value":"native","label":"Theme section"},{"value":"off","label":"Off"}]},
       {"type":"header","content":"Native section only"},
       {"type":"checkbox","id":"lab_ugc_lazy_thumbnails","label":"Use smaller thumbnails on approach","default":false},
       {"type":"checkbox","id":"lab_ugc_lazy_players","label":"Load players when a story is opened","default":false},

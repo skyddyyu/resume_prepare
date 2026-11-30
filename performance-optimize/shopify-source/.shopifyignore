@@ -1,7 +1,6 @@
-lab/
-node_modules/
-.lab-output/
+/^(?:lab|node_modules|\.lab-output)\/.*/
 package.json
 package-lock.json
 README.md
 *.zip
+templates/gift_card.liquid
